@@ -67,8 +67,8 @@ const giftBar = () => {
 };
 
 // ---------- Before a gym opens ----------
-// Members see how many joined only from this number up. The target of 100 is for the owner alone.
-const SHOW = 20, GOAL = 100;
+// Members never see a count here, only in the message 24 hours before. The target is for the owner alone.
+const GOAL = 100;
 const clock = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'AM' : 'PM'}`; };
 const DAYS = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const dayTxt = o => o.in_days === 0 ? 'today' : o.in_days === 1 ? 'tomorrow' : o.in_days < 7 ? DAYS[o.dow] : o.date;
@@ -78,9 +78,9 @@ const ticking = () => { const t = Math.max(0, Math.ceil((S.opens.end - Date.now(
 // One coupon each, with your name on it. It opens when a friend joins and adds a photo.
 const coupon = () => { const k = S.invited > 0, o = S.opens; return `<div class="cp ${k ? 'ok' : ''}"><div class="a"><em>${esc(S.perk.name)}</em><b>${+S.perk.pct}% off</b><p>${k ? `Use it from ${o ? dayTxt(o) : 'opening day'}` : S.pending ? `<span class="hi">${esc(S.pending)} is almost in</span>` : S.sent ? 'Waiting for your friend' : `${esc(S.name)}’s coupon`}</p></div><div class="z">${k ? svg(I.ok, 27) + 'Unlocked' : `<span class="hi" style="display:flex">${svg('M6 11h12a1.500 1.500 0 0 1 1.500 1.500v7A1.500 1.500 0 0 1 18 21H6a1.500 1.500 0 0 1-1.500-1.500v-7A1.500 1.500 0 0 1 6 11zM8 11V7.500a4 4 0 0 1 8 0V11', 27)}</span>Locked`}</div></div>`; };
 const waiting = () => {
-  const n = S.members, o = S.phase === 'date' && S.opens, k = S.invited > 0;
+  const o = S.phase === 'date' && S.opens, k = S.invited > 0;
   return `<div class="r sb"><span></span><button class="ic gb" data-a="go" data-v="profile" aria-label="Profile and settings">${svg(I.more, 23, 'style="stroke-width:3.500"')}</button></div>
-<div class="ig">${mark(124)}<h1 tabindex="-1">You’re in, ${esc(S.name)}</h1><p class="m">${o ? `First spots ${dayTxt(o)}, ${clock(o.at)}<br>at ${esc(G())}` : `SpotStreak starts soon at ${esc(G())}`}</p>${o ? `<div class="clk" id="clk" role="timer" aria-label="Time until opening">${ticking()}</div>` : n >= SHOW ? `<p class="cnt">${n} people are in</p>` : ''}</div>
+<div class="ig">${mark(124)}<h1 tabindex="-1">You’re in, ${esc(S.name)}</h1><p class="m">${o ? `First spots ${dayTxt(o)}, ${clock(o.at)}<br>at ${esc(G())}` : `SpotStreak starts soon at ${esc(G())}`}</p>${o ? `<div class="clk ${o.end - Date.now() < 864e5 ? 'near' : ''}" id="clk" role="timer" aria-label="Time until opening">${ticking()}</div>` : ''}</div>
 <div class="stack">${S.perk ? coupon() : k ? `<p class="m c s2">${S.invited === 1 ? 'Your friend is' : S.invited + ' friends are'} in</p>` : S.pending ? `<p class="m c s2">${esc(S.pending)} is almost in. Only the photo is missing.</p>` : S.sent ? '<p class="m c s2">Waiting for your friend</p>' : ''}<button class="big ${k ? 'alt' : ''}" data-a="invite">${k ? 'Invite someone else' : S.pending ? `Remind ${esc(S.pending)} to add a photo` : S.sent ? 'Send it again' : S.perk ? 'Bring a friend to unlock it' : 'Bring a friend'}</button>${S.real ? '' : `<button class="dn" data-a="demonext">Demo: ${k ? 'open the gym' : S.pending ? 'Leo adds a photo' : S.sent ? 'Leo signs up' : 'send the link'}</button>`}</div>`;
 };
 
@@ -165,6 +165,9 @@ const W = {
 };
 
 // ---------- Behaviour ----------
+// Real height of the visible page. After a reload some Android phones first count the strip behind the navigation bar;
+// the smallest height seen for this width in the installed app is the true one.
+const fit=()=>{const f=document.activeElement?.tagName;if(f==='INPUT'||f==='TEXTAREA')return;const v=window.visualViewport;let h=Math.round(Math.min(innerHeight,document.documentElement.clientHeight,v?v.height*v.scale:1e9));if(h<300)return;if(HOME()){const k='vh:'+innerWidth,m=+localStorage.getItem(k)||0;if(m&&h>m&&h-m<=64)h=m;else try{localStorage.setItem(k,h)}catch{}}document.documentElement.style.setProperty('--vh',h+'px')};
 const save=()=>{if(S.real){if(['home','rewards','profile'].includes(S.scr))pref({scr:S.scr});return}try{localStorage.setItem(KEY,JSON.stringify({...S,tmp:''}))}catch{}};
 const draw=()=>{const same=lastScr===S.scr,y=scrollY,n=S.phase==='open'&&['home','rewards','profile'].includes(S.scr);app.className=(n?'':'full ')+(same?'':'in');app.innerHTML=V[S.scr]();document.querySelector('nav')?.remove();if(n){app.insertAdjacentHTML('afterend',nav());document.querySelector('nav').inert=!!Q}document.body.className=S.scr;if(!same){scrollTo(0,0);if(lastScr)app.querySelector('h1')?.focus({preventScroll:true})}else scrollTo(0,y);lastScr=S.scr;save();beat()};
 const go=(s,o={})=>{Object.assign(S,o,{scr:s});draw()};
@@ -174,7 +177,7 @@ const say=t=>{to.textContent=t;clearTimeout(TT);TT=setTimeout(()=>to.textContent
 const later=(k,ms,f)=>{clearTimeout(T[k]);T[k]=setTimeout(f,ms)},stop=k=>clearTimeout(T[k]);
 const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
 const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-const beat=()=>{const ck=document.getElementById('clk');if(ck&&S.opens){ck.innerHTML=ticking();if(S.opens.end<=Date.now()){if(S.real)pull();else{S.sent=true;S.invited=1;A.demonext()}}}if(S.code){const s=Math.max(0,Math.ceil((S.code.end-Date.now())/1000)),e=document.getElementById('cd');if(e)e.textContent=mm(s);if(!s){S.code=null;if(S.scr==='code')go('rewards');say('Code closed. You keep your discount.')}}if(Q?.t==='inc'){const s=Math.max(0,Math.ceil((Q.end-Date.now())/1000)),e=document.getElementById('iq');if(e)e.textContent=s;if(!s){shut();say(S.real?'The request closed.':'No worries, we asked someone else.');arm(25000)}}};
+const beat=()=>{const ck=document.getElementById('clk');if(ck&&S.opens){ck.innerHTML=ticking();ck.classList.toggle('near',S.opens.end-Date.now()<864e5);if(S.opens.end<=Date.now()){if(S.real)pull();else{S.sent=true;S.invited=1;A.demonext()}}}if(S.code){const s=Math.max(0,Math.ceil((S.code.end-Date.now())/1000)),e=document.getElementById('cd');if(e)e.textContent=mm(s);if(!s){S.code=null;if(S.scr==='code')go('rewards');say('Code closed. You keep your discount.')}}if(Q?.t==='inc'){const s=Math.max(0,Math.ceil((Q.end-Date.now())/1000)),e=document.getElementById('iq');if(e)e.textContent=s;if(!s){shut();say(S.real?'The request closed.':'No worries, we asked someone else.');arm(25000)}}};
 setInterval(beat,1000);
 const arm=ms=>S.real||later('inc',ms,()=>{if(S.live&&S.gym&&!S.sess&&!Q&&S.scr==='home')call();else if(S.live&&S.gym)arm(6000)});
 const call=()=>{const c=['stavros','dora','leo','nina','george','sofia'].filter(i=>!S.blocked.includes(i)),id=c.find(i=>!S.wk.includes(i))||c[0];if(!id)return;buzz([60,60,60]);open({t:'inc',id,pl:Math.floor(Math.random()*4),end:Date.now()+30000})};
@@ -215,6 +218,7 @@ document.addEventListener('click',e=>{if(e.target.id==='bk'&&!['inc'].includes(Q
 document.addEventListener('keydown',e=>{if(!Q)return;if(e.key==='Escape')act(Q.t==='inc'?'decline':'shut');if(e.key==='Tab'){const f=[...ov.querySelectorAll('button,input')],a=document.activeElement;if(e.shiftKey?a===f[0]||a.id==='stt':a===f.at(-1)){e.preventDefault();(e.shiftKey?f.at(-1):f[0]).focus()}}});
 document.addEventListener('input',e=>{if(e.target.id==='nm'){S.name=e.target.value;save();document.getElementById('nx').disabled=!ready()}});
 document.addEventListener('change',e=>{if(!["ph","pg"].includes(e.target.id)||!e.target.files[0])return;const u=URL.createObjectURL(e.target.files[0]),i=new Image;i.onload=()=>{const c=document.createElement('canvas'),n=Math.min(i.width,i.height);c.width=c.height=360;c.getContext('2d').drawImage(i,(i.width-n)/2,(i.height-n)/3,n,n,0,0,360,360);S.tmp=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(u);draw()};i.onerror=()=>say('That file did not open. Try another photo.');i.src=u});
+fit();addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);addEventListener('pageshow',fit);[60,300,1000].forEach(t=>setTimeout(fit,t));
 later('crew',14000,function f(){if(S.scr==='home'&&!S.real&&!Q&&S.alerts&&S.gym&&!S.empty&&!S.crewPing&&pair('sofia')>1&&!S.blocked.includes('sofia')){S.crewPing=true;S.here.unshift('sofia');draw();say('Sofia from your crew is live')}else if(!S.crewPing)later('crew',8000,f)});
 // ---------- Signed in: Google, database, live updates ----------
 // Both values are public by design. The database rules decide what each person can see or do.
@@ -227,7 +231,7 @@ const clean=t=>String(t).replace(/[<>&"`]/g,'').replace(/'/g,'’');
 const MSG={bell_denied:'Notifications are blocked. Allow them for SpotStreak in your browser settings.',bell_ios:'Add SpotStreak to your Home Screen first, then turn this on.',bell_none:'This browser can’t show notifications.',closed_now:'Spots are closed right now.',photo_needed:'Add your photo first.',not_at_gym:'You’re not at your gym right now.',not_available:'They just got busy. Try someone else.',you_are_busy:'You already have a spot open.',gym_not_open:'That gym isn’t open yet.',adults_only:'SpotStreak is for adults only.',nothing_to_give:'You already gave this one.',not_allowed:'Pick someone else this time.',too_many:'That’s a lot of reports for one day. Try tomorrow.',no_location:'We can’t find where you are. Turn location on for SpotStreak and try again.',owner_only:'Only the owner can do this.',date_passed:'Pick a day and time in the future.'};
 const fail=e=>{const m=String(e?.message||e);console.warn('SpotStreak:',m);say(MSG[Object.keys(MSG).find(k=>m.includes(k))]||(navigator.onLine?'That didn’t work. Try again.':'You’re offline. Try again when you’re back.'))};
 const rpc=async(f,a={})=>{if(!sb)throw Error('offline');const w=f!=='my_state';if(w)ep++;const{data,error}=await sb.rpc(f,a);if(w)ep++;if(error)throw error;return data};
-const lib=()=>window.supabase?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='supabase.js?v=24';x.onload=ok;x.onerror=()=>{x.remove();no(Error('offline'))};document.head.append(x)});
+const lib=()=>window.supabase?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='supabase.js?v=25';x.onload=ok;x.onerror=()=>{x.remove();no(Error('offline'))};document.head.append(x)});
 const locate=(age=60000)=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{here={p_lat:p.coords.latitude,p_lng:p.coords.longitude};lastPos=Date.now();ok(here)},()=>no(Error('no_location')),{enableHighAccuracy:true,timeout:15000,maximumAge:age}):no(Error('no_location')));
 const links=async ps=>{const now=Date.now(),miss=ps.filter(([i,p])=>U['.'+i]!==p||U[':'+i]<now);if(!miss.length)return;const{data}=await sb.storage.from('faces').createSignedUrls(miss.map(x=>x[1]),3600);miss.forEach(([i,p],k)=>{const u=data?.[k]?.signedUrl;if(u){U[i]=u;U['.'+i]=p;U[':'+i]=now+3e6}else delete U[i]})};
 // One refresh at a time. An answer that left before my last action is thrown away.
