@@ -1,6 +1,6 @@
 // To release a change: raise the number here and in the ?v= of index.html.
-const CACHE = 'spotstreak-3';
-const FILES = ['./', 'style.css?v=3', 'data.js?v=3', 'app.js?v=3', 'figtree.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'img/gym.jpg', ...['george', 'maria', 'alex', 'elena', 'nick', 'dora', 'stavros', 'nina', 'chris'].map(n => `img/${n}.jpg`)];
+const CACHE = 'spotstreak-4';
+const FILES = ['./', 'style.css?v=4', 'app.js?v=4', 'figtree.woff2', ...['anton', 'pacifico', 'fraunces', 'unbounded'].map(f => `fonts/${f}.woff2`), ...['anton', 'pacifico', 'fraunces', 'unbounded'].map(f => `fonts/${f}.woff2`), 'manifest.webmanifest', 'icons/icon-192.png', 'img/gym.jpg', ...['george', 'maria', 'alex', 'elena', 'nick', 'dora', 'stavros', 'nina', 'sofia', 'leo', 'chris'].map(n => `img/${n}.jpg`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 // Fresh from the network when there is one, from the phone when there is not.
