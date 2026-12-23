@@ -1,4 +1,4 @@
-const CACHE = 'spotstreak-1';
+const CACHE = 'spotstreak-2';
 const FILES = ['./', 'style.css', 'data.js', 'app.js', 'figtree.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'img/gym.jpg', ...['george', 'maria', 'alex', 'elena', 'nick', 'dora', 'stavros', 'nina', 'chris'].map(n => `img/${n}.jpg`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));

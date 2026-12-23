@@ -28,5 +28,17 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 #bk{position:fixed;inset:0;z-index:5;background:#040507c7;display:flex;align-items:flex-end;justify-content:center;animation:fa .2s}#box{width:100%;max-width:480px;max-height:92dvh;overflow:auto;border:1.500px solid #ff8a26;border-bottom:0;border-radius:30px 30px 0 0;background:linear-gradient(165deg,#2a2d35,#121317 62%);box-shadow:0 0 34px #ff6a0066;padding:22px 16px calc(18px + env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{transform:translateY(100%)}}@keyframes fa{from{opacity:0}}
 #ov h2{font-size:26px;font-weight:790;letter-spacing:-.03em;line-height:1.15}.pl{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.pl button{min-height:62px;border-radius:17px;text-align:center;font-weight:700;font-size:16px;background:#ffffff14;border:1px solid #ffffff2b}.pl button:active{background:linear-gradient(#ff9d33,#ff6a00)}.x2{width:100%;min-height:50px;text-align:center;font-weight:650;color:#b9bccb;margin-top:6px}
 #to{position:fixed;z-index:9;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top));width:max-content;max-width:min(430px,92vw);background:#f7f7fa;color:#111;border-radius:16px;padding:12px 17px;font-weight:660;box-shadow:0 10px 30px #000c;pointer-events:none}#to:empty{display:none}
-@media(max-width:365px){.wm{font-size:22px;margin-left:6px}.n span{display:block;margin:0}.o{height:88px}.b{padding:0 14px}}
+/* Compact, so live offers are on the first screen */
+main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+.bg{background:linear-gradient(#08090b,#08090b66 90px,#08090bb8 30%,#08090bf5 52%,#08090b 70%),url(img/gym.jpg) 50% 0/cover}
+.wm,.sk span,.sk b,.n,.s,.hd,.gl,.pill{white-space:nowrap}.wm{font-size:25px}.me{flex:none}
+.pill{margin:9px auto 10px;height:32px}
+.sk{padding:13px 16px 14px}.sk .sl{opacity:.62;-webkit-mask:linear-gradient(90deg,transparent 30%,#000);mask:linear-gradient(90deg,transparent 30%,#000)}.tr{height:13px;margin:10px 0}
+.gl{height:66px;margin-top:10px;box-shadow:0 0 12px #ff6a004d,inset 0 0 18px #ff6a0024}.gl.on{box-shadow:0 0 12px #1fdc744d,inset 0 0 18px #1fdc7424}
+.hd{margin:14px 4px 9px}.o{height:70px;margin-bottom:7px;gap:12px}.f,.f img{width:50px;height:50px}.b{height:42px;padding:0 16px;flex:none;box-shadow:0 0 10px #ff6a004d,inset 0 1px 0 #ffffff59}
+nav{padding-top:18px}nav>div{height:64px;border-radius:24px}nav button{gap:2px;font-size:12px}nav svg{width:25px;height:25px}nav .on:after{bottom:0;width:34px}
+/* Phones set to a large display size report a width near 300. Keep the design whole there. */
+@media(max-width:350px){main,nav,#box{zoom:.9}.wm{font-size:22px;margin-left:7px}main svg[width="50"]{width:42px;height:36px}.me svg{display:none}.o{padding:0 10px;gap:10px}.b{padding:0 13px}.n span{font-size:14px}.gl{gap:11px}}
+@media(max-width:310px){main,nav,#box{zoom:.85}}
+@media(max-width:285px){main,nav,#box{zoom:.78}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
