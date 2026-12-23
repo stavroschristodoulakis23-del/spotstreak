@@ -67,8 +67,8 @@ input[type=text]{width:100%;height:58px;border-radius:17px;border:1.500px solid 
 @media(max-width:310px){#app,nav,#box{zoom:.85}#app.full{min-height:calc(100dvh / .85)}}
 @media(max-width:285px){#app,nav,#box{zoom:.78}#app.full{min-height:calc(100dvh / .78)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.welcome p a{color:#ffa03d;text-decoration:underline}
+.welcome p a,.load p a{color:#ffa03d;text-decoration:underline}
 .big.idp{background:#fff;color:#1f1f1f;box-shadow:none;text-shadow:none;font-weight:650}.idp span{display:flex;align-items:center;gap:11px}.idp img{object-fit:contain}.idp img[src*=apple]{transform:scale(1.15) translateY(-1px)}
 .idp[data-a=demo]{color:#000}
 .me{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:46px;min-height:46px;border-radius:50%}.me .av{margin:0}
-.late{opacity:0;animation:lt .4s 3s forwards}@keyframes lt{to{opacity:1}}
+.load .pop,.load.in,.load .in{animation:none}.load .big:disabled{opacity:1}.load .big[data-a=demo]{opacity:.35}

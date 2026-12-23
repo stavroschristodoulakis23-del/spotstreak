@@ -1,6 +1,6 @@
 // To release a change: raise the number here and in the ?v= of index.html.
-const CACHE = 'spotstreak-11';
-const FILES = ['./', 'style.css?v=11', 'app.js?v=11', 'supabase.js?v=11', 'privacy.html', 'terms.html', 'manifest.webmanifest', 'icons/icon-192.png', 'img/gym.jpg', 'img/google.png', 'img/apple.svg', 'figtree.woff2',
+const CACHE = 'spotstreak-12';
+const FILES = ['./', 'style.css?v=12', 'app.js?v=12', 'supabase.js?v=12', 'privacy.html', 'terms.html', 'manifest.webmanifest', 'icons/icon-192.png', 'img/gym.jpg', 'img/google.png', 'img/apple.svg', 'figtree.woff2',
   ...['anton', 'pacifico', 'fraunces', 'unbounded'].map(f => `fonts/${f}.woff2`),
   ...['george', 'maria', 'alex', 'elena', 'nick', 'dora', 'stavros', 'nina', 'sofia', 'leo', 'chris'].map(n => `img/${n}.jpg`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
