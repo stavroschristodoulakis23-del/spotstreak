@@ -1,3 +1,5 @@
+create extension if not exists pg_net;
+create extension if not exists pg_cron;
 -- Notifications. The database queues a message; the edge function "push" encrypts and sends it to that member's phones.
 create table private.push_key (one boolean primary key default true check (one), pub text not null, priv jsonb not null);
 create table private.push_subs (
@@ -110,3 +112,4 @@ revoke execute on function private.notify(uuid, text, text, text, int), private.
 revoke execute on function public.push_key(), public.save_push(text, text, text), public.drop_push(text), public.push_init(text, jsonb), public.push_take(uuid), public.push_gone(text) from public, anon, authenticated;
 grant execute on function public.push_key(), public.save_push(text, text, text), public.drop_push(text) to authenticated;
 grant execute on function public.push_init(text, jsonb), public.push_take(uuid), public.push_gone(text) to service_role;
+select cron.schedule('opening-news', '* * * * *', 'select private.opening_news()');

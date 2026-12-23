@@ -221,7 +221,7 @@ const clean=t=>String(t).replace(/[<>&"`]/g,'').replace(/'/g,'’');
 const MSG={bell_denied:'Notifications are blocked. Allow them for SpotStreak in your browser settings.',bell_ios:'Add SpotStreak to your Home Screen first, then turn this on.',bell_none:'This browser can’t show notifications.',closed_now:'Spots are closed right now.',photo_needed:'Add your photo first.',not_at_gym:'You’re not at your gym right now.',not_available:'They just got busy. Try someone else.',you_are_busy:'You already have a spot open.',gym_not_open:'That gym isn’t open yet.',adults_only:'SpotStreak is for adults only.',nothing_to_give:'You already gave this one.',not_allowed:'Pick someone else this time.',too_many:'That’s a lot of reports for one day. Try tomorrow.',no_location:'We can’t find where you are. Turn location on for SpotStreak and try again.',owner_only:'Only the owner can do this.',date_passed:'Pick a day and time in the future.'};
 const fail=e=>{const m=String(e?.message||e);console.warn('SpotStreak:',m);say(MSG[Object.keys(MSG).find(k=>m.includes(k))]||(navigator.onLine?'That didn’t work. Try again.':'You’re offline. Try again when you’re back.'))};
 const rpc=async(f,a={})=>{if(!sb)throw Error('offline');const w=f!=='my_state';if(w)ep++;const{data,error}=await sb.rpc(f,a);if(w)ep++;if(error)throw error;return data};
-const lib=()=>window.supabase?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='supabase.js?v=21';x.onload=ok;x.onerror=()=>{x.remove();no(Error('offline'))};document.head.append(x)});
+const lib=()=>window.supabase?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='supabase.js?v=22';x.onload=ok;x.onerror=()=>{x.remove();no(Error('offline'))};document.head.append(x)});
 const locate=(age=60000)=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{here={p_lat:p.coords.latitude,p_lng:p.coords.longitude};lastPos=Date.now();ok(here)},()=>no(Error('no_location')),{enableHighAccuracy:true,timeout:15000,maximumAge:age}):no(Error('no_location')));
 const links=async ps=>{const now=Date.now(),miss=ps.filter(([i,p])=>U['.'+i]!==p||U[':'+i]<now);if(!miss.length)return;const{data}=await sb.storage.from('faces').createSignedUrls(miss.map(x=>x[1]),3600);miss.forEach(([i,p],k)=>{const u=data?.[k]?.signedUrl;if(u){U[i]=u;U['.'+i]=p;U[':'+i]=now+3e6}else delete U[i]})};
 // One refresh at a time. An answer that left before my last action is thrown away.
@@ -275,8 +275,8 @@ const boot=async h=>{
   catch(e){if(e.message==='signed_out'){localStorage.removeItem(LAST);S=fresh();lastScr='x';draw();say('Please sign in again.')}else if(S.scr==='load'){S.err='Check your internet and try again.';draw()}else say('You’re offline. This is what we saw last.')}finally{ok()}
 };
 // ---------- Notifications ----------
-// Set to true once the notifications migration (supabase/9) is live.
-const PUSH=false;
+// One switch for all notifications. They need supabase/9 and the edge function "push".
+const PUSH=true;
 const canBell=()=>PUSH&&'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
 const myPush=async()=>canBell()?(await navigator.serviceWorker.ready).pushManager.getSubscription():null;
 const bellOn=async()=>{if(!canBell())throw Error(IOS?'bell_ios':'bell_none');if(await Notification.requestPermission()!=='granted')throw Error('bell_denied');const k=await rpc('push_key');if(!k)throw Error('bell_none');const key=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),reg=await navigator.serviceWorker.ready;let x=await reg.pushManager.getSubscription();
