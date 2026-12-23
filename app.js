@@ -65,7 +65,7 @@ const giftBar = () => {
 
 // ---------- Screens ----------
 const V = {
-  load: () => `<div class="c mid"><div class="${S.err ? '' : 'pop'}">${logo(130)}</div><h1 tabindex="-1" style="margin-top:22px">${S.err ? 'No connection' : 'One moment'}</h1><p class="m lead">${S.err || 'Opening SpotStreak'}</p></div>${S.err ? '<div class="stack"><button class="big" data-a="again">Try again</button><button class="x2" data-a="signout">Sign out</button></div>' : ''}`,
+  load: () => S.err ? `<div class="c mid">${logo(130)}<h1 tabindex="-1" style="margin-top:22px">No connection</h1><p class="m lead">${S.err}</p></div><div class="stack"><button class="big" data-a="again">Try again</button><button class="x2" data-a="signout">Sign out</button></div>` : `<div class="c mid"><h1 class="late" tabindex="-1" aria-label="Loading">${logo(90)}</h1></div>`,
   welcome: () => `<div class="c mid"><div class="pop">${logo(176)}</div><h1 class="wm" tabindex="-1" style="font-size:47px;margin:16px 0 0">Spot<b>Streak</b></h1><p style="font-size:23px;font-weight:720;letter-spacing:-.02em;margin-top:12px">Just say when</p><p class="m" style="margin:7px auto 0;max-width:250px;font-size:16.500px;text-wrap:balance">People in your gym are ready to spot you.</p></div><div class="stack"><button class="big idp" data-a="google"><span><img src="img/google.png" alt="" width="18" height="18">Continue with Google</span></button><button class="big idp" data-a="demo"><span><img src="img/apple.svg" alt="" width="18" height="18">Continue with Apple</span></button><p class="m c s2">By continuing you accept the<br><a href="terms.html">Terms</a> and <a href="privacy.html">Privacy policy</a>.</p></div>`,
   name: () => `<h1 tabindex="-1">What’s your first name?</h1><p class="m lead">It’s the only name others see.</p><input type="text" id="nm" maxlength="14" autocomplete="given-name" aria-label="First name" value="${esc(S.name)}"><div style="margin-top:16px">${[['adult', 'I’m 18 or older'], ['rules', 'I only spot weights I can handle, and I respect a no']].map(([k, t]) => `<button class="ck" role="checkbox" aria-checked="${S[k]}" data-a="chk" data-v="${k}"><span class="bx">${S[k] ? svg(I.ok, 18, 'style="stroke-width:3.400"') : ''}</span><span>${t}</span></button>`).join('')}</div><div class="end"><button class="big" id="nx" data-a="named" ${ready() ? '' : 'disabled'}>Continue</button><button class="x2" style="margin-top:4px" data-a="signout">Use another account</button></div>`,
   gym: () => back('name') + `<h1 tabindex="-1">Where do you train?</h1><p class="m lead">You only see people in your own gym.</p><div class="stack">${S.gyms.map(g => `<button class="gl r tall" data-a="gymok" data-v="${g.id}"><span class="hi">${svg(I.pin, 30)}</span><span class="f1"><b class="t2">${esc(g.name)}</b><span class="s2 gr">Open</span></span>${svg(I.next, 20)}</button>`).join('') || '<div class="gb card c" style="padding:26px 18px"><h2>No gym is open yet</h2><p class="m" style="margin-top:6px">SpotStreak opens gym by gym. Come back soon.</p></div>'}${S.owner ? `<button class="big alt" data-a="opengym">Open a gym where I am</button>` : ''}</div>`,
@@ -131,7 +131,7 @@ const W = {
 };
 
 // ---------- Behaviour ----------
-const save=()=>{if(S.real)return;try{localStorage.setItem(KEY,JSON.stringify({...S,tmp:''}))}catch{}};
+const save=()=>{if(S.real){if(['home','rewards','profile'].includes(S.scr))pref({scr:S.scr});return}try{localStorage.setItem(KEY,JSON.stringify({...S,tmp:''}))}catch{}};
 const draw=()=>{const same=lastScr===S.scr,y=scrollY,n=['home','rewards','profile'].includes(S.scr);app.className=(n?'':'full ')+(same?'':'in');app.innerHTML=V[S.scr]();document.querySelector('nav')?.remove();if(n){app.insertAdjacentHTML('afterend',nav());document.querySelector('nav').inert=!!Q}document.body.className=S.scr;if(!same){scrollTo(0,0);if(lastScr)app.querySelector('h1')?.focus({preventScroll:true})}else scrollTo(0,y);lastScr=S.scr;save();beat()};
 const go=(s,o={})=>{Object.assign(S,o,{scr:s});draw()};
 const open=q=>{if(!Q)opener=document.activeElement;Q=q;ov.innerHTML=`<div id="bk"><div id="box" role="dialog" aria-modal="true" aria-labelledby="stt">${W[q.t](q)}</div></div>`;app.inert=true;const nv=document.querySelector('nav');if(nv)nv.inert=true;document.body.style.overflow='hidden';document.getElementById('stt')?.focus({preventScroll:true});beat()};
@@ -181,20 +181,20 @@ later('crew',14000,function f(){if(S.scr==='home'&&!S.real&&!Q&&S.alerts&&S.gym&
 // ---------- Signed in: Google, database, live updates ----------
 // Both values are public by design. The database rules decide what each person can see or do.
 const SB='https://xzrcdqmdutdnhxuxftil.supabase.co',SK='sb_publishable_lWdQKttNw4DOU4daCxdsww_f4De1Kiy',GC='387385711-8idjimasv82gs9ua4is5p7spm4u5kii8.apps.googleusercontent.com';
-const PREF='spotstreak-real-1',NON='spotstreak-signin',TOK='sb-xzrcdqmdutdnhxuxftil-auth-token';
-let sb=null,uid='',here=null,chan=null,talk=null,talkId='',seen='',pulling=null,more=false,busyA=false,ep=0,lastPos=0;
+const PREF='spotstreak-real-1',NON='spotstreak-signin',TOK='sb-xzrcdqmdutdnhxuxftil-auth-token',LAST='spotstreak-last-1';
+let sb=null,uid='',here=null,chan=null,talk=null,talkId='',seen='',pulling=null,more=false,busyA=false,ep=0,opened=null,lastPos=0;
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const pref=o=>put(PREF,{...get(PREF,{}),...o});
 const clean=t=>String(t).replace(/[<>&"`]/g,'').replace(/'/g,'’');
 const MSG={photo_needed:'Add your photo first.',not_at_gym:'You’re not at your gym right now.',not_available:'They just got busy. Try someone else.',you_are_busy:'You already have a spot open.',gym_not_open:'That gym isn’t open yet.',adults_only:'SpotStreak is for adults only.',nothing_to_give:'You already gave this one.',not_allowed:'Pick someone else this time.',too_many:'That’s a lot of reports for one day. Try tomorrow.',no_location:'We can’t find where you are. Turn location on for SpotStreak and try again.',owner_only:'Only the owner can open a gym.'};
 const fail=e=>{const m=String(e?.message||e);console.warn('SpotStreak:',m);say(MSG[Object.keys(MSG).find(k=>m.includes(k))]||(navigator.onLine?'That didn’t work. Try again.':'You’re offline. Try again when you’re back.'))};
-const rpc=async(f,a={})=>{const w=f!=='my_state';if(w)ep++;const{data,error}=await sb.rpc(f,a);if(w)ep++;if(error)throw error;return data};
-const lib=()=>window.supabase?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='supabase.js?v=10';x.onload=ok;x.onerror=()=>{x.remove();no(Error('offline'))};document.head.append(x)});
+const rpc=async(f,a={})=>{if(!sb)throw Error('offline');const w=f!=='my_state';if(w)ep++;const{data,error}=await sb.rpc(f,a);if(w)ep++;if(error)throw error;return data};
+const lib=()=>window.supabase?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='supabase.js?v=11';x.onload=ok;x.onerror=()=>{x.remove();no(Error('offline'))};document.head.append(x)});
 const locate=(age=60000)=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{here={p_lat:p.coords.latitude,p_lng:p.coords.longitude};lastPos=Date.now();ok(here)},()=>no(Error('no_location')),{enableHighAccuracy:true,timeout:15000,maximumAge:age}):no(Error('no_location')));
 const links=async ps=>{const now=Date.now(),miss=ps.filter(([i,p])=>U['.'+i]!==p||U[':'+i]<now);if(!miss.length)return;const{data}=await sb.storage.from('faces').createSignedUrls(miss.map(x=>x[1]),3600);miss.forEach(([i,p],k)=>{const u=data?.[k]?.signedUrl;if(u){U[i]=u;U['.'+i]=p;U[':'+i]=now+3e6}else delete U[i]})};
 // One refresh at a time. An answer that left before my last action is thrown away.
 const pull=()=>{if(!sb||!S.real)return Promise.resolve();if(pulling){more=true;return pulling}return pulling=(async()=>{do{more=false;const k=ep;try{const d=await rpc('my_state',here||{});if(k!==ep){more=true;continue}
-await links([...Object.entries(d.people).filter(([,x])=>x.photo).map(([i,x])=>[i,x.photo]),...(d.photo?[['me',d.photo]]:[])]);if(k!==ep){more=true;continue}if(S.real)apply(d)}
+await links([...Object.entries(d.people).filter(([,x])=>x.photo).map(([i,x])=>[i,x.photo]),...(d.photo?[['me',d.photo]]:[])]);if(k!==ep){more=true;continue}if(S.real){apply(d);put(LAST,{t:Date.now(),d,U})}}
 catch(e){if(String(e?.message).includes('no_profile'))await onboard().catch(()=>{S.err='Check your internet and try again.';draw()});else if(S.scr==='load'){S.err='Check your internet and try again.';draw()}else console.warn('SpotStreak:',e?.message||e)}}while(more&&S.real);pulling=null})()};
 const soon=()=>later('pull',250,pull);
 // The whole screen comes from one answer of the database.
@@ -212,28 +212,30 @@ const apply=d=>{
     if(Q?.t==='inc'){shut();say('They found someone else. Thanks anyway.')}
     if(s?.sid){const e=d.recent[s.sid];S.sess=null;meet('');if(e==='done'){if(Q)shut();const extra=o.wk.length>1,counted=!o.wk.includes(s.id)&&S.wk.includes(s.id),closed=!extra&&S.wk.length>1;S.res={id:s.id,out:s.role==='giver',counted,extra,closed,old:o.disc,crew:pair(s.id)===2};buzz([40,50,120]);to='done'}else{to='home';if(Q)shut();if(s.st==='ask'&&s.role==='taker'&&e!=='cancelled'){go('home');open({t:'busy',id:s.id,pl:s.pl});return}say(e==='expired'?'That spot closed. No problem.':`${pn(s.id)} can’t make it.`)}}
   }
-  if(S.scr==='load'||(S.scr==='sess'&&!S.sess))to=to||'home';
+  if(['load','name','gym'].includes(S.scr)||(S.scr==='sess'&&!S.sess))to=to||'home';
   if(to)go(to);else if(changed&&['home','rewards','profile','who','sess','privacy'].includes(S.scr))draw();
   if(!first&&!Q&&!S.sess&&S.alerts&&S.gym){const n=S.here.find(i=>pair(i)>1&&!o.here.includes(i));if(n)say(`${pn(n)} from your crew is live`)}
   if(d.boost&&d.boost.id>(get(PREF,{}).boost||0)&&!Q&&S.scr==='home'){pref({boost:d.boost.id});if(P[d.boost.from])open({t:'got',id:d.boost.from,held:S.held>0})}
   listen(d.gym_id);
 };
-const listen=g=>{if(chan)return;chan=sb.channel('gym').on('postgres_changes',{event:'*',schema:'public',table:'gym_pulse',filter:'gym_id=eq.'+g},soon).on('postgres_changes',{event:'*',schema:'public',table:'spots'},soon).subscribe()};
+const listen=g=>{if(chan||!sb)return;chan=sb.channel('gym').on('postgres_changes',{event:'*',schema:'public',table:'gym_pulse',filter:'gym_id=eq.'+g},soon).on('postgres_changes',{event:'*',schema:'public',table:'spots'},soon).subscribe()};
 // Quick phrases go straight from phone to phone and are never stored. Only the number of a known phrase is accepted.
 const SAY={taker:['I’m ready','2 min','Black T-shirt'],giver:['On my way','2 min','Where are you?']};
-const meet=id=>{if(talkId===id)return;if(talk)sb.removeChannel(talk);talk=null;talkId=id;if(id)talk=sb.channel('spot-'+id).on('broadcast',{event:'say'},({payload:p})=>{const s=S.sess,x=s&&SAY[s.role==='taker'?'giver':'taker'][p?.n];if(!x||s.sid!==id||s.ms.length>40)return;s.ms.push([0,x]);buzz(40);if(S.scr==='sess')draw()}).subscribe()};
-const onboard=async()=>{if(['name','gym'].includes(S.scr))return;const[{data:g},w,{data:u}]=await Promise.all([sb.from('gyms').select('id,name').order('name'),rpc('am_i_owner'),sb.auth.getSession()]);S.gyms=g||[];S.owner=!!w;S.name=S.name||clean((u.session?.user?.user_metadata?.full_name||'').trim().split(/\s+/)[0]).slice(0,14);go('name')};
+const meet=id=>{if(talkId===id)return;if(talk)sb.removeChannel(talk);talk=null;talkId=sb?id:'';if(id&&sb)talk=sb.channel('spot-'+id).on('broadcast',{event:'say'},({payload:p})=>{const s=S.sess,x=s&&SAY[s.role==='taker'?'giver':'taker'][p?.n];if(!x||s.sid!==id||s.ms.length>40)return;s.ms.push([0,x]);buzz(40);if(S.scr==='sess')draw()}).subscribe()};
+const onboard=async()=>{const[{data:g},w,{data:u}]=await Promise.all([sb.from('gyms').select('id,name').order('name'),rpc('am_i_owner'),sb.auth.getSession()]);S.gyms=g||[];S.owner=!!w;S.name=S.name||clean((u.session?.user?.user_metadata?.full_name||'').trim().split(/\s+/)[0]).slice(0,14);put(LAST,{t:Date.now(),fresh:true,gyms:S.gyms,owner:S.owner,name:S.name});if(S.scr==='gym')draw();else if(S.scr!=='name')go('name')};
 const wake=async()=>{if(S.loc&&Date.now()-lastPos>60000)await locate().catch(()=>here=null);if(S.live&&here)await rpc('still_here',here).catch(()=>{});pull()};
-const start=async()=>{const{data}=await sb.auth.getSession();if(!data.session)throw Error(localStorage.getItem(TOK)?'offline':'signed_out');uid=data.session.user.id;if(S.loc)await locate().catch(()=>{});await pull()};
+const start=async()=>{const{data}=await sb.auth.getSession();if(!data.session)throw Error(localStorage.getItem(TOK)?'offline':'signed_out');uid=data.session.user.id;if(S.loc){const p=locate().then(()=>true,()=>false);if(S.scr!=='load')await Promise.race([p,new Promise(k=>setTimeout(k,2500))]);p.then(k=>k&&pull())}await pull()};
 const connect=async()=>{await lib();if(!sb){sb=window.supabase.createClient(SB,SK,{auth:{detectSessionInUrl:false}});sb.auth.onAuthStateChange(e=>{if(e==='SIGNED_OUT'&&S.real)setTimeout(out)})}};
-const out=()=>{Object.keys(T).forEach(stop);sb?.removeAllChannels();chan=talk=null;talkId=seen='';here=null;for(const k in U)delete U[k];shut();S=fresh();lastScr='x';draw();setTimeout(()=>location.reload(),60)};
+const out=()=>{localStorage.removeItem(LAST);Object.keys(T).forEach(stop);sb?.removeAllChannels();chan=talk=null;talkId=seen='';here=null;for(const k in U)delete U[k];shut();S=fresh();lastScr='x';draw();setTimeout(()=>location.reload(),60)};
+// Opens on what the phone saw last, then refreshes behind it. People from an older visit are not shown.
+const restore=scr=>{const c=get(LAST,null);if(!c)return;try{if(c.fresh){Object.assign(S,{gyms:c.gyms,owner:c.owner,name:c.name,scr:'name'});return}const age=Date.now()-c.t,d=c.d;if(age<3e6)Object.assign(U,c.U);if(age>6e5){d.here=false;d.offers=[];d.live=false}if(age>12e4||d.active?.status!=='going')d.active=null;d.boost=null;S.scr=['rewards','profile'].includes(scr)?scr:'home';apply(d)}catch{localStorage.removeItem(LAST);S.scr='load'}};
 const boot=async h=>{
   const q=new URLSearchParams(h.slice(1)),n=get(NON,null),tok=q.get('id_token');if(q.get('state'))put(NON,null);
   if(q.get('error')){say(q.get('error')==='access_denied'?'Sign-in was cancelled.':'Google sign-in didn’t work. Try again.');return}
   if(!tok&&!localStorage.getItem(TOK))return;
-  const pr=get(PREF,{});S={...fresh(),scr:'load',real:true,gym:false,here:[],wk:[],gymName:'',loc:!!pr.loc,alerts:pr.alerts??true};lastScr='';draw();
-  try{await connect();if(tok){if(!n||n.state!==q.get('state'))throw Error('signed_out');const{error}=await sb.auth.signInWithIdToken({provider:'google',token:tok,nonce:n.nonce});if(error){console.warn('SpotStreak:',error.message);throw Error('signed_out')}}await start()}
-  catch(e){if(e.message==='signed_out'){S=fresh();lastScr='x';draw();say('Please sign in again.')}else{S.err='Check your internet and try again.';draw()}}
+  const pr=get(PREF,{});S={...fresh(),scr:'load',real:true,gym:false,here:[],wk:[],gymName:'',loc:!!pr.loc,alerts:pr.alerts??true};lastScr='';if(tok)localStorage.removeItem(LAST);else restore(pr.scr);draw();
+  let ok;opened=new Promise(k=>ok=k);try{await connect();if(tok){if(!n||n.state!==q.get('state'))throw Error('signed_out');const{error}=await sb.auth.signInWithIdToken({provider:'google',token:tok,nonce:n.nonce});if(error){console.warn('SpotStreak:',error.message);throw Error('signed_out')}}await start()}
+  catch(e){if(e.message==='signed_out'){localStorage.removeItem(LAST);S=fresh();lastScr='x';draw();say('Please sign in again.')}else if(S.scr==='load'){S.err='Check your internet and try again.';draw()}else say('You’re offline. This is what we saw last.')}finally{ok()}
 };
 const rnd=()=>[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
 A.google=async()=>{if(!navigator.onLine){say('You’re offline. Try again when you’re back.');return}const n={nonce:rnd(),state:rnd()};put(NON,n);const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(n.nonce)))].map(x=>x.toString(16).padStart(2,'0')).join('');location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:GC,response_type:'id_token',scope:'openid email profile',redirect_uri:location.origin+location.pathname.replace(/index\.html$/,''),nonce:h,state:n.state,prompt:'select_account'})};
@@ -264,7 +266,7 @@ async unblock(v){await rpc('unblock_user',{p_user:v});await pull()},
 async reset(){if(U['.me'])await sb.storage.from('faces').remove([U['.me']]);await rpc('delete_account');await sb.auth.signOut({scope:'local'}).catch(()=>{});localStorage.removeItem(TOK);localStorage.removeItem(PREF);out()},
 alerts(){S.alerts=!S.alerts;pref({alerts:S.alerts});draw()},thanks(){shut()}
 };
-const act=async(k,...v)=>{const f=S.real&&R[k];if(!f)return A[k](...v);if(busyA)return;busyA=true;try{await f(...v)}catch(e){want=null;fail(e);pull()}finally{busyA=false}};
+const act=async(k,...v)=>{const f=S.real&&R[k];if(!f)return A[k](...v);if(busyA)return;busyA=true;try{if(!sb&&!['again','signout'].includes(k))await opened;await f(...v)}catch(e){want=null;fail(e);pull()}finally{busyA=false}};
 let beatN=0;setInterval(()=>{beatN++;if(S.real&&sb&&!document.hidden&&!['load','name','gym'].includes(S.scr)&&(S.sess||Q?.t==='inc'||beatN%4===0))pull()},4000);
 setInterval(()=>{if(S.real&&S.live&&!document.hidden){lastPos=0;wake()}},240000);
 // ---------- Weeks, restore, back button, updates ----------
