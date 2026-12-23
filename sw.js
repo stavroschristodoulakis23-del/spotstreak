@@ -1,6 +1,6 @@
 // To release a change: raise the number here and in the ?v= of index.html.
-const CACHE = 'spotstreak-20';
-const FILES = ['./', 'style.css?v=20', 'app.js?v=20', 'supabase.js?v=20', 'privacy.html', 'terms.html', 'manifest.webmanifest', 'icons/icon-192.png', 'img/gym.jpg', 'img/google.png', 'img/apple.svg', 'figtree.woff2',
+const CACHE = 'spotstreak-21';
+const FILES = ['./', 'style.css?v=21', 'app.js?v=21', 'supabase.js?v=21', 'privacy.html', 'terms.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/badge-96.png', 'img/gym.jpg', 'img/google.png', 'img/apple.svg', 'figtree.woff2',
   ...['anton', 'pacifico', 'fraunces', 'unbounded'].map(f => `fonts/${f}.woff2`),
   ...['george', 'maria', 'alex', 'elena', 'nick', 'dora', 'stavros', 'nina', 'sofia', 'leo', 'chris'].map(n => `img/${n}.jpg`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
@@ -10,3 +10,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('./'))));
 });
+// Notifications. When the app is already open on the screen it shows the news itself.
+self.addEventListener('push', e => { let m; try { m = e.data.json(); } catch { return; }
+  e.waitUntil(clients.matchAll({ type: 'window' }).then(w => w.some(c => c.visibilityState === 'visible') ? null : registration.showNotification(m.t, { body: m.b, tag: m.g, renotify: true, icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', vibrate: m.g === 'spot' ? [120, 60, 120, 60, 200] : [80], requireInteraction: m.g === 'spot' }))); });
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(w => { const c = w.find(x => x.url.startsWith(registration.scope)); return c ? c.focus() : clients.openWindow('./'); })); });
