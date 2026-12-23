@@ -92,5 +92,12 @@ document.addEventListener('keydown', e => {
 });
 addEventListener('offline', () => say('You’re offline. Offers may be out of date'));
 api.offers().then(p => { people = p; draw(); });
-if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker?.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  const had = !!navigator.serviceWorker.controller; let once = false;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); });
+  }).catch(() => {});
+  // A new version took over: show it, unless a spot is running.
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !once && !S.active && !sheet) { once = true; location.reload(); } });
+}
 }
