@@ -1,4 +1,4 @@
-"""Writes terms.html, privacy.html and their Greek versions. Run: python3 tools/legal.py
+"""Writes terms.html, privacy.html, ambassador.html and their Greek versions. Run: python3 tools/legal.py
 Fill these three before the public launch. Until then the pages say "test version"."""
 NAME = ''      # full name, or company name and form
 ADDRESS = ''   # postal address
@@ -55,10 +55,14 @@ TERMS = [
  ('During the test, the shops you see are samples and the discounts can’t be used. When real shops join, this is how it works:',
   'Στη δοκιμαστική περίοδο, τα καταστήματα που βλέπεις είναι παραδείγματα και οι εκπτώσεις δεν χρησιμοποιούνται. Όταν μπουν αληθινά καταστήματα, ισχύουν τα εξής:'),
  [('Your discount grows 5% for each finished week, up to 20%. After you use it, it starts again.', 'Η έκπτωσή σου μεγαλώνει 5% για κάθε εβδομάδα που ολοκληρώνεις, έως 20%. Αφού τη χρησιμοποιήσεις, ξαναρχίζει.'),
+  ('Some shops give less than 20%, or ask for a smallest purchase. Then you use only what the shop accepts and keep the rest.', 'Κάποια καταστήματα δίνουν λιγότερο από 20% ή ζητούν ελάχιστη αγορά. Τότε χρησιμοποιείς μόνο όσο δέχεται το κατάστημα και κρατάς το υπόλοιπο.'),
+  ('A code is for you, for one purchase and one shop. At the till it counts as used when the shop confirms the sale. For an online shop it counts as used when you see the code.', 'Ο κωδικός είναι για σένα, για μία αγορά και ένα κατάστημα. Στο ταμείο μετράει όταν το κατάστημα επιβεβαιώσει την αγορά. Σε online κατάστημα μετράει μόλις δεις τον κωδικό.'),
+  ('If you return the whole purchase in time, you get the discount back.', 'Αν επιστρέψεις εγκαίρως όλη την αγορά, παίρνεις πίσω την έκπτωση.'),
+  ('A welcome coupon works once, at the shop it names, after your gym opens.', 'Το κουπόνι καλωσορίσματος ισχύει μία φορά, στο κατάστημα που γράφει, αφού ανοίξει το γυμναστήριό σου.'),
   ('It drops 5% for each week you miss. One missed week every 8 weeks is forgiven.', 'Πέφτει 5% για κάθε εβδομάδα που χάνεις. Μία χαμένη εβδομάδα κάθε 8 εβδομάδες συγχωρείται.'),
   ('The app shows each shop’s conditions before you use a discount.', 'Η εφαρμογή δείχνει τους όρους κάθε καταστήματος πριν χρησιμοποιήσεις την έκπτωση.'),
   ('You buy from the shop, not from us. The shop is responsible for its products, delivery and returns.', 'Αγοράζεις από το κατάστημα, όχι από εμάς. Το κατάστημα έχει την ευθύνη για τα προϊόντα, την παράδοση και τις επιστροφές.'),
-  ('Shops may pay us a commission when you use a discount. That is how SpotStreak makes money.', 'Τα καταστήματα μπορεί να μας πληρώνουν προμήθεια όταν χρησιμοποιείς έκπτωση. Έτσι βγάζει χρήματα το SpotStreak.'),
+  ('Shops may pay us a commission when you use a discount. If someone invited you as an ambassador, a part of it can go to them. The price you pay doesn’t change.', 'Τα καταστήματα μπορεί να μας πληρώνουν προμήθεια όταν χρησιμοποιείς έκπτωση. Αν σε έφερε ένας ambassador, μέρος της μπορεί να πάει σε αυτόν. Η τιμή που πληρώνεις δεν αλλάζει.'),
   ('A discount has no cash value and can’t be sold or given to someone else.', 'Η έκπτωση δεν εξαργυρώνεται σε χρήματα και δεν πωλείται ούτε μεταβιβάζεται.')]],
 [('Your photo and name', 'Η φωτογραφία και το όνομά σου'),
  ('They stay yours. You only let us store them and show them to other members the way the Privacy policy says, while you have an account.',
@@ -100,6 +104,8 @@ PRIVACY = [
   (('Year of birth', 'Έτος γέννησης'), ('To check that you’re 18 or older. Nobody else sees it. (Legitimate interest: keeping minors out)', 'Για να ελέγξουμε ότι είσαι 18 και πάνω. Δεν το βλέπει κανείς άλλος. (Έννομο συμφέρον: να μη μπαίνουν ανήλικοι)'), ('You delete your account', 'Διαγράψεις τον λογαριασμό')),
   (('Your spots: with whom, when, and which area of the gym', 'Τα spots σου: με ποιον, πότε και σε ποιο σημείο του γυμναστηρίου'), ('To count your weeks and show you your history. (Contract)', 'Για να μετράμε τις εβδομάδες σου και να βλέπεις το ιστορικό σου. (Σύμβαση)'), ('You delete your account. The other person keeps the spot, without your name', 'Διαγράψεις τον λογαριασμό. Στο άλλο άτομο μένει το spot, χωρίς το όνομά σου')),
   (('Your weeks, discount, the +5% you give or get, and who invited you', 'Οι εβδομάδες, η έκπτωση, το +5% που δίνεις ή παίρνεις και ποιος σε προσκάλεσε'), ('To give you your rewards. (Contract)', 'Για να παίρνεις τις ανταμοιβές σου. (Σύμβαση)'), ('You delete your account', 'Διαγράψεις τον λογαριασμό')),
+  (('When you use a discount: the shop, the percentage, the amount and the date', 'Όταν χρησιμοποιείς έκπτωση: κατάστημα, ποσοστό, ποσό και ημερομηνία'), ('To give the discount, and to work out what the shop pays us. (Contract, and legal duty for the accounts)', 'Για να δοθεί η έκπτωση και να υπολογιστεί τι μας πληρώνει το κατάστημα. (Σύμβαση, και νομική υποχρέωση για τα λογιστικά)'), ('As long as tax law asks us to keep the accounts. If you delete your account, it stays without your name', 'Για όσο ζητάει η φορολογική νομοθεσία να κρατάμε τα λογιστικά. Αν διαγράψεις τον λογαριασμό, μένει χωρίς το όνομά σου')),
+  (('If you’re an ambassador: your name, your results and your payments', 'Αν είσαι ambassador: το όνομα, τα αποτελέσματα και οι πληρωμές σου'), ('To pay you correctly. (Contract, and legal duty for the accounts)', 'Για να πληρώνεσαι σωστά. (Σύμβαση, και νομική υποχρέωση για τα λογιστικά)'), ('As long as tax law asks us to keep the accounts', 'Για όσο ζητάει η φορολογική νομοθεσία να κρατάμε τα λογιστικά')),
   (('Whether you’re live, and when we last saw you at the gym', 'Αν είσαι live και πότε σε είδαμε τελευταία φορά στο γυμναστήριο'), ('To show members who can spot now. (Contract)', 'Για να βλέπουν τα μέλη ποιος μπορεί να κάνει spot τώρα. (Σύμβαση)'), ('You go off live, or leave', 'Κλείσεις το live ή φύγεις')),
   (('People you block', 'Όσοι μπλοκάρεις'), ('So you don’t see each other. (Contract)', 'Για να μη βλέπετε ο ένας τον άλλον. (Σύμβαση)'), ('You unblock them, or delete your account', 'Τους ξεμπλοκάρεις ή διαγράψεις τον λογαριασμό')),
   (('Reports you make, or that are made about you', 'Αναφορές που κάνεις ή που γίνονται για σένα'), ('To keep members safe and answer complaints. (Legitimate interest, and legal duty)', 'Για την ασφάλεια των μελών και για να απαντάμε σε παράπονα. (Έννομο συμφέρον και νομική υποχρέωση)'), ('12 months after we decide', '12 μήνες μετά την απόφαση')),
@@ -118,7 +124,9 @@ PRIVACY = [
   ('One person, for one spot: which area of the gym you’re in. Quick phrases go from phone to phone and are not saved.', 'Ένα άτομο, για ένα spot: σε ποιο σημείο του γυμναστηρίου είσαι. Οι σύντομες φράσεις πάνε από κινητό σε κινητό και δεν αποθηκεύονται.'),
   ('A friend you invited: your first name when you join. And the friend who invited you sees yours.', 'Όποιος σε προσκάλεσε: το μικρό σου όνομα όταν μπεις. Και εσύ βλέπεις το δικό του.'),
   ('The person who runs SpotStreak: your name, email, photo, gym, number of spots and reports, but only to run the service, check a report or answer you.', 'Όποιος διαχειρίζεται το SpotStreak: όνομα, email, φωτογραφία, γυμναστήριο, αριθμό spots και αναφορές, αλλά μόνο για να λειτουργεί η υπηρεσία, να ελέγξει μια αναφορά ή να σου απαντήσει.'),
-  ('Partner shops and gyms: nothing about you.', 'Συνεργαζόμενα καταστήματα και γυμναστήρια: τίποτα για σένα.')]],
+  ('A partner shop, only when you use a discount there: your first name, the percentage and the code.', 'Ένα συνεργαζόμενο κατάστημα, μόνο όταν χρησιμοποιείς έκπτωση εκεί: το μικρό σου όνομα, το ποσοστό και ο κωδικός.'),
+  ('The ambassador who brought you: totals only, such as how many joined and how much they earned. Not your name with a purchase.', 'Ο ambassador που σε έφερε: μόνο σύνολα, όπως πόσοι μπήκαν και πόσα κέρδισε. Όχι το όνομά σου με μια αγορά.'),
+  ('Gyms: nothing about you.', 'Γυμναστήρια: τίποτα για σένα.')]],
 [('Companies that help us', 'Εταιρείες που μας βοηθούν'), [
   ('Supabase: the database, photos and sign-in. The data is stored in Frankfurt, Germany.', 'Supabase: βάση δεδομένων, φωτογραφίες και σύνδεση. Τα δεδομένα βρίσκονται στη Φρανκφούρτη, στη Γερμανία.'),
   ('Google: signs you in.', 'Google: για τη σύνδεσή σου.'),
@@ -143,6 +151,35 @@ PRIVACY = [
 [('Changes', 'Αλλαγές'), ('If we change something important here, we tell you in the app before it applies.', 'Αν αλλάξουμε κάτι σημαντικό εδώ, σου το λέμε στην εφαρμογή πριν ισχύσει.')],
 ]
 
+AMB = [
+[('Who can be one', 'Ποιος μπορεί'), ('Members aged 18 or older whom SpotStreak invites. These terms are between you and the person responsible for SpotStreak:', 'Μέλη από 18 ετών που προσκαλεί το SpotStreak. Οι όροι ισχύουν ανάμεσα σε σένα και τον υπεύθυνο του SpotStreak:'), (WHO[0], WHO[1])],
+[('What you do', 'Τι κάνεις'), ('You tell people at your gym about SpotStreak and send them your link. You choose when and how. You are not our employee and you don’t sign anything in our name.', 'Μιλάς για το SpotStreak στο γυμναστήριό σου και στέλνεις το link σου. Διαλέγεις εσύ πότε και πώς. Δεν είσαι υπάλληλός μας και δεν υπογράφεις τίποτα για λογαριασμό μας.')],
+[('Who counts for you', 'Ποιος μετράει για σένα'), [
+  ('Someone new who joins with your link, once they add their photo.', 'Κάποιος καινούριος που μπαίνει με το link σου, αφού βάλει τη φωτογραφία του.'),
+  ('Friends that your people invite, if your offer in the app says so.', 'Οι φίλοι που προσκαλούν τα άτομά σου, αν το γράφει η προσφορά σου στην εφαρμογή.'),
+  ('Each person counts for one ambassador only. Your own purchases don’t count.', 'Κάθε άτομο μετράει για έναν μόνο ambassador. Οι δικές σου αγορές δεν μετράνε.')]],
+[('What you earn', 'Τι κερδίζεις'),
+ ('You get a percentage of the commission that shops pay us when your people use a discount, for a number of months from the day each person joins. Your percentage and months are in your offer in the app.', 'Παίρνεις ποσοστό από την προμήθεια που μας πληρώνουν τα καταστήματα όταν τα άτομά σου χρησιμοποιούν έκπτωση, για ορισμένους μήνες από την ημέρα που μπήκε το καθένα. Το ποσοστό και οι μήνες σου είναι στην προσφορά σου στην εφαρμογή.'),
+ ('Example: someone pays 40€, the shop pays us 10%, so 4€. With 25% you earn 1€.', 'Παράδειγμα: κάποιος πληρώνει 40€, το κατάστημα μας δίνει 10%, δηλαδή 4€. Με 25% κερδίζεις 1€.'),
+ ('You never earn for sign-ups, and you never pay anything.', 'Δεν κερδίζεις ποτέ για εγγραφές, και δεν πληρώνεις ποτέ τίποτα.')],
+[('When you get paid', 'Πότε πληρώνεσαι'), [
+  ('Waiting: until the return period in the app is over and the shop has paid us. A returned purchase earns nothing.', 'Waiting: μέχρι να περάσει ο χρόνος επιστροφών που γράφει η εφαρμογή και να μας πληρώσει το κατάστημα. Μια αγορά που επιστράφηκε δεν δίνει τίποτα.'),
+  ('Ready: we pay you within 30 days, once you reach the smallest payout in the app. Less than that stays for the next time.', 'Ready: σε πληρώνουμε μέσα σε 30 ημέρες, όταν φτάσεις το ελάχιστο ποσό που γράφει η εφαρμογή. Το μικρότερο ποσό μένει για την επόμενη φορά.'),
+  ('When you stop, we pay everything that is ready, even if it is less.', 'Όταν σταματήσεις, πληρώνουμε ό,τι είναι ready, ακόμα κι αν είναι λιγότερο.')],
+ ('You can see every amount in the app. If something looks wrong, tell us within 60 days and we check it together.', 'Βλέπεις κάθε ποσό στην εφαρμογή. Αν κάτι σου φαίνεται λάθος, πες το μας μέσα σε 60 ημέρες και το ελέγχουμε μαζί.')],
+[('Tax', 'Φόροι'), ('What you earn is income. You declare it, and you give us the receipt or document the law asks for before we pay. If you’re not sure, ask an accountant.', 'Ό,τι κερδίζεις είναι εισόδημα. Το δηλώνεις εσύ, και μας δίνεις την απόδειξη ή το παραστατικό που ζητάει ο νόμος πριν πληρώσουμε. Αν δεν είσαι σίγουρος, ρώτα λογιστή.')],
+[('Play fair', 'Τίμιο παιχνίδι'), [
+  ('Say that you earn from it when you recommend SpotStreak or share your link in public.', 'Όταν προτείνεις το SpotStreak ή μοιράζεσαι το link σου δημόσια, λες ότι κερδίζεις από αυτό.'),
+  ('No spam, no fake accounts, no made-up purchases, and no promises that SpotStreak doesn’t make.', 'Όχι spam, όχι ψεύτικοι λογαριασμοί, όχι ψεύτικες αγορές, και όχι υποσχέσεις που δεν δίνει το SpotStreak.'),
+  ('Don’t say that the gym runs or supports SpotStreak. Follow the rules of the gym.', 'Μη λες ότι το γυμναστήριο διαχειρίζεται ή υποστηρίζει το SpotStreak. Τήρησε τους κανόνες του γυμναστηρίου.'),
+  ('Don’t pay for ads with the name SpotStreak without asking us.', 'Μην πληρώνεις διαφημίσεις με το όνομα SpotStreak χωρίς να μας ρωτήσεις.')]],
+[('Changes and ending', 'Αλλαγές και λήξη'),
+ ('You can stop any time. We can end it with 15 days’ notice, or at once if you break these terms.', 'Μπορείς να σταματήσεις όποτε θέλεις. Εμείς μπορούμε να το λήξουμε με προειδοποίηση 15 ημερών, ή αμέσως αν παραβιάσεις αυτούς τους όρους.'),
+ ('We tell you at least 15 days before we lower your percentage or months. A change never touches what you already earned.', 'Σε ενημερώνουμε τουλάχιστον 15 ημέρες πριν μειώσουμε το ποσοστό ή τους μήνες σου. Καμία αλλαγή δεν αγγίζει ό,τι έχεις ήδη κερδίσει.'),
+ ('After it ends, new purchases don’t count. Money that is waiting is still paid when it becomes ready, unless it comes from fraud.', 'Μετά τη λήξη, οι νέες αγορές δεν μετράνε. Τα χρήματα που είναι σε αναμονή πληρώνονται κανονικά όταν γίνουν ready, εκτός αν προέρχονται από απάτη.')],
+[('Everything else', 'Όλα τα άλλα'), ('The <a href="terms.html">Terms</a> and the <a href="privacy.html">Privacy policy</a> apply too. Greek law applies. If the English and Greek texts differ, the Greek one applies.', 'Ισχύουν και οι <a href="terms-el.html">Όροι χρήσης</a> και η <a href="privacy-el.html">Πολιτική απορρήτου</a>. Ισχύει το ελληνικό δίκαιο. Αν το αγγλικό και το ελληνικό κείμενο διαφέρουν, ισχύει το ελληνικό.')],
+]
+
 CSS = 'body{margin:0;background:#08090b;color:#e9eaf0;font:17px/1.55 Figtree,system-ui,sans-serif}main{max-width:660px;margin:auto;padding:22px 20px 60px}h1{font-size:32px;letter-spacing:-.03em;line-height:1.15;margin:22px 0 4px}h2{font-size:20px;line-height:1.25;margin:32px 0 4px}p,li,dd{color:#c3c6d3}p{margin:8px 0}a{color:#ffa03d}ul{padding-left:20px;margin:8px 0}li{margin:5px 0}nav{display:flex;justify-content:space-between;gap:16px}nav a{padding:10px 0}.t{border-top:1px solid #ffffff1f;padding:12px 0}.t b{display:block}.t p{margin:3px 0;font-size:16px}.t i{font-style:normal;color:#9a9db0}@font-face{font-family:Figtree;src:url(figtree.woff2);font-weight:300 900}'
 def block(b, k):
     if isinstance(b, tuple): return f'<p>{b[k]}</p>'
@@ -158,3 +195,4 @@ def page(name, title, parts, k):
 for k in (0, 1):
     page('terms', ('Terms', 'Όροι χρήσης'), TERMS, k)
     page('privacy', ('Privacy policy', 'Πολιτική απορρήτου'), PRIVACY, k)
+    page('ambassador', ('Ambassador terms', 'Όροι ambassador'), AMB, k)
