@@ -154,3 +154,5 @@ body:has(.adx) #to{top:auto;bottom:26px}body:has(.adx) #bk{align-items:center}bo
 @keyframes hsvg{0%,45%,100%{transform:scale(1)}15%{transform:scale(1.220)}30%{transform:scale(1.020)}38%{transform:scale(1.140)}}
 .lifeh{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;margin:0 auto;box-shadow:0 0 70px #ff6a0099;animation:hbeat 1.600s infinite}
 @media(prefers-reduced-motion:reduce){.tpb.lit span{box-shadow:0 0 0 5px #ff7a1455,0 0 26px #ff6a00}}
+.rwt{margin:0 2px 10px;min-height:44px}.rewards .hot{padding:13px 19px 12px;min-height:0}.rewards .goal{margin-top:11px;padding-top:13px;padding-bottom:13px}.rewards .goal .w40{margin:11px 0 9px}.rws{margin-top:11px}.bc.smp{height:clamp(144px,33vh - 66px,250px);margin:0;padding:14px 18px}.smp .art{top:8px!important;height:calc(100% - 16px)!important}.rwn{font-size:13px;margin:8px 0 0}
+.lad .f{width:auto;height:auto}@media(max-height:625px){.rewards .pct{font-size:52px}.rewards .hot{padding:10px 18px}.rewards .lad{margin-top:8px}.rewards .goal{margin-top:9px;padding-top:10px;padding-bottom:10px}.rws{margin-top:9px}.rwt{margin-bottom:6px}}
