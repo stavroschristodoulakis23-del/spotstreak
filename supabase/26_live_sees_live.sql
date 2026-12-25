@@ -11,4 +11,8 @@ begin
   f := pg_get_functiondef('private.can_see_face(text)'::regprocedure);
   b := replace(f, '((o.gym_id = m.gym_id and exists (', '((o.gym_id = m.gym_id and private.is_live(m.id) and exists (');
   if b = f then raise exception 'face'; end if; execute b;
+  -- The button now says "Spot me", so the message says what the other person needs.
+  f := pg_get_functiondef('private.on_spot()'::regprocedure);
+  b := replace(f, 'n || '' is in'', new.place', 'n || '' needs a spot'', new.place');
+  if b = f then raise exception 'on_spot'; end if; execute b;
 end $do$;
