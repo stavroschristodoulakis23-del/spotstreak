@@ -100,6 +100,7 @@ select,textarea,input[type=search]{width:100%;font:inherit;font-size:17px;color:
 .frm>div>.fl2:first-child,.frm>div>label:first-child{margin-top:0}
 .how1{list-style:none;padding:0;margin:16px 0 6px;display:grid;gap:10px}.how1 li{display:flex;align-items:center;gap:14px}.how1 .pic{width:112px;flex:none;display:block}.how1 b{display:block;font-size:16.500px;font-weight:700;line-height:1.3;letter-spacing:-.015em}.how1 em{font-style:normal;color:#ffa03d}.how1 span{display:block;color:#b9bccb;font-size:14.500px;margin-top:3px}
 @media(max-width:350px),(max-height:640px){.how1 .pic{width:94px}.how1{gap:7px;margin-top:12px}}
+.hold{margin:auto;display:grid;justify-items:center;gap:18px;font-size:17px;color:#b9bccb}body:has(.hold) .bg{display:none}.hold .wait{display:block;font-style:normal}
 /* == The owner's page on a computer == */
 @media(min-width:900px){
 body:has(.adx){max-width:none}body:has(.adx) .bg{display:none}body:has(.adx) #app{padding:0;display:block}#app.in>.adx{animation:none!important}
