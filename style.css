@@ -143,3 +143,4 @@ body:has(.adx) #to{top:auto;bottom:26px}body:has(.adx) #bk{align-items:center}bo
 @media(max-height:680px){.pl{margin-top:12px;gap:7px}.pl button{min-height:46px}.tops .tdot{width:30px;height:30px}.tops button{padding:5px 0}}
 .goal{margin-top:12px}.goal .tr{margin:11px 0 10px}.goal.won,.win{border-color:#ff8a26;background:linear-gradient(120deg,#ff7a1433,#ff7a140f)}.frn{font:400 min(38vw,22vh)/1.05 Anton;background:linear-gradient(#fff 20%,#ffd9ae 60%,#ff9a3c);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:10px;padding:0 12px}.now{font-size:17px;font-variant-numeric:tabular-nums;color:#c9ccd8}.wkg{margin:14px 4px 0;font-size:15.5px}
 .fl3>div{padding:10px 0;border-top:1px solid #ffffff14}.fl3>div:first-child{border:0;padding-top:0}
+.free0{padding:12px 15px;border-radius:18px}.free0 .tk{margin:0;font-weight:680;text-align:left}.dnr .dn{display:grid;place-items:center}
