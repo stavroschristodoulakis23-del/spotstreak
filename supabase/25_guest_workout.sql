@@ -17,7 +17,7 @@ begin
   delete from private.guests x where x.from_id = p_user and x.came_at is null;
   insert into private.guests (from_id, gym_id) values (p_user, p.gym_id);
   update public.profiles set guest_weeks = 0 where id = p_user;
-  perform private.notify(p_user, 'You earned it', 'One free workout, for someone who needs it. Choose wisely.', 'guest', 604800);
+  perform private.notify(p_user, 'You can change someone’s life', 'You earned one free workout to give.', 'guest', 604800);
 end $$;
 -- Weeks wait while an invitation is still in your hands.
 create function private.guest_week(p_user uuid) returns void language plpgsql set search_path = '' as $$
