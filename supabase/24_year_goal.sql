@@ -1,4 +1,4 @@
--- The long goal: 40 finished weeks within a year and the gym gives free months. Only at gyms that agreed to it.
+-- The long goal: 30 finished weeks within a year and the gym gives free months. Only at gyms that agreed to it.
 alter table public.gyms add column free_months int not null default 0 check (free_months between 0 and 3);
 create table private.free_claims (id uuid primary key default gen_random_uuid(), user_id uuid references public.profiles on delete set null, gym_id uuid references public.gyms on delete set null, months int not null check (months between 1 and 3),
   from_week date not null, won_at timestamptz not null default now(), given_at timestamptz);
@@ -6,7 +6,7 @@ create index on private.free_claims (user_id); create index on private.free_clai
 alter table private.free_claims enable row level security;
 revoke all on private.free_claims from public, anon, authenticated;
 
-create function private.need_weeks() returns int language sql immutable set search_path = '' as $$ select 40 $$;
+create function private.need_weeks() returns int language sql immutable set search_path = '' as $$ select 30 $$;
 -- Finished weeks since a day. The free first spot counts, as it does everywhere else.
 create function private.finished(p public.profiles, p_from date) returns table (w date) language sql stable set search_path = '' as $$
   select x.week_start from public.week_partners x where x.user_id = p.id and x.week_start >= p_from group by x.week_start having count(*) + (x.week_start = p.first_week)::int >= 2 $$;

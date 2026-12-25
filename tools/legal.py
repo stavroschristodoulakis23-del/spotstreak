@@ -65,7 +65,7 @@ TERMS = [
   ('Shops may pay us a commission when you use a discount. If someone invited you as an ambassador, a part of it can go to them. The price you pay doesn’t change.', 'Τα καταστήματα μπορεί να μας πληρώνουν προμήθεια όταν χρησιμοποιείς έκπτωση. Αν σε έφερε ένας ambassador, μέρος της μπορεί να πάει σε αυτόν. Η τιμή που πληρώνεις δεν αλλάζει.'),
   ('A discount has no cash value and can’t be sold or given to someone else.', 'Η έκπτωση δεν εξαργυρώνεται σε χρήματα και δεν πωλείται ούτε μεταβιβάζεται.')]],
 [('Free months at your gym', 'Δωρεάν μήνες στο γυμναστήριό σου'),
- ('Some gyms give free months to members who finish 40 weeks within a year. You see it in Rewards only if your gym does.', 'Κάποια γυμναστήρια δίνουν δωρεάν μήνες σε όσους ολοκληρώσουν 40 εβδομάδες μέσα σε έναν χρόνο. Το βλέπεις στο Rewards μόνο αν το κάνει το δικό σου.'),
+ ('Some gyms give free months to members who finish 30 weeks within a year. You see it in Rewards only if your gym does.', 'Κάποια γυμναστήρια δίνουν δωρεάν μήνες σε όσους ολοκληρώσουν 30 εβδομάδες μέσα σε έναν χρόνο. Το βλέπεις στο Rewards μόνο αν το κάνει το δικό σου.'),
  [('Your gym gives them, not SpotStreak, when you renew your membership there.', 'Τους δίνει το γυμναστήριό σου, όχι το SpotStreak, όταν ανανεώνεις τη συνδρομή σου εκεί.'),
   ('You can earn them once in a year. Weeks that came from fake spots don’t count.', 'Τους κερδίζεις μία φορά μέσα σε έναν χρόνο. Εβδομάδες από ψεύτικα spots δεν μετράνε.'),
   ('If a gym stops offering them, we take the goal out of the app. What you have already earned stays in Rewards.', 'Αν ένα γυμναστήριο σταματήσει να τους δίνει, βγάζουμε τον στόχο από την εφαρμογή. Ό,τι έχεις ήδη κερδίσει μένει στο Rewards.'),
