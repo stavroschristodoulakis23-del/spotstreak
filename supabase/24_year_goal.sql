@@ -36,9 +36,9 @@ begin
 end $$;
 
 create function private.goal_state(p public.profiles) returns jsonb language sql stable set search_path = '' as $$
-  select case when g.free_months > 0 or c.id is not null then jsonb_build_object('months', g.free_months, 'need', private.need_weeks(), 'weeks', least(private.need_weeks(), (select count(*) from private.finished(p, private.goal_from(p)))),
+  select jsonb_build_object('months', g.free_months, 'need', private.need_weeks(), 'weeks', least(private.need_weeks(), (select count(*) from private.finished(p, private.goal_from(p)))),
     'won', case when c.id is not null then jsonb_build_object('id', c.id, 'months', c.months, 'gym', cg.name) end,
-    'next', case when private.goal_from(p) > private.monday(p.gym_id) then to_char(private.goal_from(p), 'FMDD Mon YYYY') end) end
+    'next', case when private.goal_from(p) > private.monday(p.gym_id) then to_char(private.goal_from(p), 'FMDD Mon YYYY') end)
   from public.gyms g left join lateral (select * from private.free_claims x where x.user_id = p.id and x.given_at is null order by x.won_at limit 1) c on true left join public.gyms cg on cg.id = c.gym_id where g.id = p.gym_id $$;
 
 -- The front desk gives the months and taps on the member's phone.
