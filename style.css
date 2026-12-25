@@ -180,4 +180,5 @@ body:has(.adx) #to{top:auto;bottom:26px}body:has(.adx) #bk{align-items:center}bo
 @media(max-height:690px){.home .skt{font-size:18px;min-height:27px}.home .skt svg{height:25px}.nn{font-size:27px}.spr .big2{font-size:22px}.spn{margin-top:9px;height:36px}.spn .lgo{height:31px}.hf2{padding-top:8px;padding-bottom:8px}.home .o{height:60px}}
 div.ht .htl{font-size:17.500px;gap:9px}div.ht .inf{width:32px;margin:-10px 0 -10px -5px}div.ht .inf i{width:25px;height:25px;font-size:14px}div.ht .skr{font-size:14.500px}
 @media(max-width:375px){div.ht .htl{font-size:16px;gap:7px}div.ht .skr{font-size:13.500px}div.ht{padding-left:14px;padding-right:14px}}
-@media(max-width:345px){.home .gl.on .s2{display:none}}
+@media(max-width:365px){.home .gl.on .f1{gap:7px}.home .gl.on .t{font-size:17px}.home .gl.on .s2{font-size:14px}}@media(max-width:345px){.home .gl.on{gap:9px}.home .gl.on .t{font-size:16.500px}.home .gl.on .s2{font-size:13.500px}}
+.cch{font-size:12.500px;font-weight:720;letter-spacing:0;color:#ffb35c;border:1px solid #ff8a2680;border-radius:9px;padding:1px 7px;margin-left:8px;align-self:center;line-height:1.35}.n .cch{color:#ffb35c;font-size:12.500px}.cch.big3{display:inline-block;margin:8px 0 2px;font-size:14px;padding:3px 11px}
