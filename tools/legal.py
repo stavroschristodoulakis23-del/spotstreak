@@ -2,15 +2,15 @@
 Fill these three before the public launch. Until then the pages say "test version"."""
 NAME = ''      # full name, or company name and form
 ADDRESS = ''   # postal address
-EMAIL = ''     # contact address, also CONTACT in app.js
+EMAIL = 'hello@spotstreak.com'     # contact address, also CONTACT in app.js
 DATE = ('27 December 2026', '27 Δεκεμβρίου 2026')
 
 READY = NAME and ADDRESS and EMAIL
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 WHO = (f'{NAME}, {ADDRESS}. Email: {MAIL}', f'{NAME}, {ADDRESS}. Email: {MAIL}') if READY else (
-    'The name, address and email of the person responsible are added here before SpotStreak opens to the public.',
-    'Το όνομα, η διεύθυνση και το email του υπευθύνου μπαίνουν εδώ πριν ανοίξει το SpotStreak για το κοινό.')
-WRITE = (f'write to {MAIL}', f'γράψε στο {MAIL}') if READY else ('write to the address at the top of this page', 'γράψε στη διεύθυνση στην αρχή αυτής της σελίδας')
+    f'Email: {MAIL}. The name and address of the person responsible are added here before SpotStreak opens to the public.',
+    f'Email: {MAIL}. Το όνομα και η διεύθυνση του υπευθύνου μπαίνουν εδώ πριν ανοίξει το SpotStreak για το κοινό.')
+WRITE = (f'write to {MAIL}', f'γράψε στο {MAIL}') if EMAIL else ('write to the address at the top of this page', 'γράψε στη διεύθυνση στην αρχή αυτής της σελίδας')
 
 TERMS = [
 [('Who we are', 'Ποιοι είμαστε'), (f'{WHO[0]}', f'{WHO[1]}'),
