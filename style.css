@@ -232,3 +232,9 @@ div.ht .htl{font-size:17.500px;gap:9px}div.ht .inf{width:32px;margin:-10px 0 -10
 @media(max-height:690px){.fw{margin-top:16px}}
 .fsw{flex-wrap:wrap}.fsw button{width:42px;height:42px;box-shadow:inset 0 0 0 1px #ffffff33}
 .frm .two+.big{margin-top:16px}
+
+/* == Captains == */
+.cpt{border-radius:22px;margin:9px 0 3px;gap:0;border-color:#ff8a2688}.cp1{flex:1 1 0;min-width:0;padding:11px 8px 11px 14px;align-self:stretch;position:relative}.cp1>.r{gap:12px;text-align:left;min-width:0;align-items:center}.cpt .f{flex:none;position:relative}.cpt .ring{box-shadow:0 0 0 2px #0c0d10,0 0 0 4px #ff8a26}.cpx{min-width:0;display:block;font-size:13.500px;line-height:1.3}.cpx .n{font-size:16.500px;display:block;overflow:hidden;text-overflow:ellipsis}.cpx>b,.cpx>span{display:block;white-space:nowrap}.cpl{width:1px;height:46px;background:#ffffff1f;flex:none}
+.cpt:not(.one) .cp1{min-height:94px;display:flex;align-items:center}.cpt:not(.one) .cp1:has(>.b)>.r .cpx{padding-bottom:34px}.cpt:not(.one) .cp1>.b{position:absolute;left:76px;top:calc(50% + 6px);height:31px;padding:0 15px;font-size:14.500px;border-radius:11px}.cpt:not(.one) .cp1>.b:after{content:"";position:absolute;inset:-8px -14px}
+.cpt.one .cp1{padding:11px 12px 11px 14px;gap:10px}.cpt.one .cpx{font-size:14.500px}.cpt.one .s{font-size:14.500px;white-space:nowrap}.cph{gap:12px;margin-bottom:16px}.cph select{flex:1}.cpr{width:100%;text-align:left;gap:14px;margin:0 0 14px}
+.mtr{font-size:36px}.mtr b{color:#ff9430;font-weight:850;font-size:52px;letter-spacing:-.04em}.mbr{width:230px;margin:16px auto 12px;height:11px}.mbr i{background:linear-gradient(#ffab4d,#ff7a12);transition:width .5s}
