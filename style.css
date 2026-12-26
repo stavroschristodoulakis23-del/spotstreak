@@ -214,7 +214,11 @@ div.ht .htl{font-size:17.500px;gap:9px}div.ht .inf{width:32px;margin:-10px 0 -10
 #box.busy{pointer-events:none}@media(max-width:350px){#box{max-height:calc(94svh / .9)}}
 .bcn{bottom:auto;height:100vh;height:100svh;box-shadow:0 160px 0 var(--bg)}
 .qh{margin:15px 2px 8px;align-items:baseline}.qh b{font-size:15.500px;font-weight:740}.qh .m{font-size:14px}.qg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.qg.two{grid-template-columns:1fr 1fr}.qg button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:2px 5px;border-radius:14px;border:1.500px solid #ffffff24;background:#ffffff0d;font-size:14px;font-weight:700;letter-spacing:-.015em;line-height:1.12;text-align:center}.qg svg{color:#ff9a3c;flex:none}.qg [aria-pressed=true]{border-color:#ff8a26;background:#ff8a2630}
-.qc{display:flex;justify-content:space-between;margin:0 -2px}.qc button{padding:5px;min-height:0;border-radius:50%}.qc .tdot{display:block;width:33px;height:33px}.qc [aria-pressed=true] .tdot{box-shadow:0 0 0 3px #17181d,0 0 0 5.500px #ff8a26}.qc~.big{margin-top:15px}#box .big:disabled{opacity:.35}
+.qc{display:flex;justify-content:space-between}.qc button{padding:3px;min-height:0;border-radius:50%}.qc .tdot{display:block;width:33px;height:33px}.qc [aria-pressed=true] .tdot{box-shadow:0 0 0 3px #17181d,0 0 0 5.500px #ff8a26}.qc~.big{margin-top:15px}#box .big:disabled{opacity:.35}
 .bcz{gap:14px}.fs{display:flex;flex:none}.fs .av+.av{margin-left:-14px}
 @media(max-height:690px){.qh{margin:11px 2px 6px}.qg button{min-height:42px}.qc~.big{margin-top:10px;min-height:52px}.qc~.x2{min-height:42px;margin-top:2px}}
 @media(max-width:335px){.qc .tdot{width:28px;height:28px}}
+.ds{text-align:center;font-size:14.500px;margin:9px 0 0;color:#b9bccb;letter-spacing:-.01em}.ds b{color:#ff9a3c;font-weight:760}.skt svg{flex:none}
+@media(min-width:351px) and (max-width:395px){.home .skt{font-size:18.500px;gap:8px}.wl{font-size:13.500px;padding-left:4px}}
+@media(max-height:690px){.ds{margin-top:7px;font-size:14px}}
+@media(max-width:375px){.nn{font-size:27px;letter-spacing:-.05em}.home .skt{gap:7px}}@media(max-height:690px){#box{max-height:97svh}.qh{margin-top:9px}}@media(max-width:350px) and (max-height:690px){#box{max-height:calc(97svh / .9)}}
