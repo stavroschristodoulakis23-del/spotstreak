@@ -259,3 +259,5 @@ span.wm{font-size:23px;font-weight:830;letter-spacing:-.045em}.lch{text-align:ce
 @media(max-height:690px){.icn{width:66px;height:66px;border-radius:16px}.phw h1{font-size:25px;margin:13px 0 6px}.phw>.m{font-size:15.500px}.phw .how1{margin-top:10px}}
 
 .big:disabled .spin{opacity:1}input.mc{text-align:center;font-size:30px;letter-spacing:.34em;padding-left:calc(16px + .34em);height:66px;font-variant-numeric:tabular-nums}input.mc::placeholder{color:#ffffff2e}
+.top.bks{margin:10px 0 8px}
+@media(max-height:690px){.top.bks{margin:4px 0 8px}}
