@@ -3,7 +3,7 @@ Fill these three before the public launch. Until then the pages say "test versio
 NAME = ''      # full name, or company name and form
 ADDRESS = ''   # postal address
 EMAIL = ''     # contact address, also CONTACT in app.js
-DATE = ('26 December 2026', '26 Δεκεμβρίου 2026')
+DATE = ('27 December 2026', '27 Δεκεμβρίου 2026')
 
 READY = NAME and ADDRESS and EMAIL
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
@@ -103,7 +103,7 @@ PRIVACY = [
 [('Who is responsible', 'Ποιος είναι υπεύθυνος'), (WHO[0], WHO[1])],
 [('What we keep, why, and for how long', 'Τι κρατάμε, γιατί και για πόσο'), {'rows': [
   (('What', 'Τι'), ('Why', 'Γιατί'), ('Until', 'Μέχρι')),
-  (('Name, email address and profile picture link from Google', 'Όνομα, email και σύνδεσμος φωτογραφίας από τη Google'), ('To sign you in. Members never see your email or your Google picture. (Contract)', 'Για να συνδέεσαι. Τα μέλη δεν βλέπουν ποτέ το email ή τη φωτογραφία της Google. (Σύμβαση)'), ('You delete your account', 'Διαγράψεις τον λογαριασμό')),
+  (('Your email address. If you sign in with Google, also your name and profile picture link from Google', 'Το email σου. Αν συνδέεσαι με Google, και το όνομα και ο σύνδεσμος φωτογραφίας από τη Google'), ('To sign you in. Members never see your email or your Google picture. (Contract)', 'Για να συνδέεσαι. Τα μέλη δεν βλέπουν ποτέ το email ή τη φωτογραφία της Google. (Σύμβαση)'), ('You delete your account', 'Διαγράψεις τον λογαριασμό')),
   (('First name, photo and gym', 'Μικρό όνομα, φωτογραφία και γυμναστήριο'), ('So the person you meet can find you. (Contract)', 'Για να σε βρει το άτομο που θα συναντήσεις. (Σύμβαση)'), ('You delete your account, or change them', 'Διαγράψεις τον λογαριασμό ή τα αλλάξεις')),
   (('Year of birth', 'Έτος γέννησης'), ('To check that you’re 18 or older. Nobody else sees it. (Legitimate interest: keeping minors out)', 'Για να ελέγξουμε ότι είσαι 18 και πάνω. Δεν το βλέπει κανείς άλλος. (Έννομο συμφέρον: να μη μπαίνουν ανήλικοι)'), ('You delete your account', 'Διαγράψεις τον λογαριασμό')),
   (('Your spots: with whom, when, what kind, which area of the gym, and if a brand funded it', 'Τα spots σου: με ποιον, πότε, τι είδους, σε ποιο σημείο του γυμναστηρίου και αν το στήριξε εταιρεία'), ('To count your weeks and show you your history. (Contract)', 'Για να μετράμε τις εβδομάδες σου και να βλέπεις το ιστορικό σου. (Σύμβαση)'), ('You delete your account. The other person keeps the spot, without your name', 'Διαγράψεις τον λογαριασμό. Στο άλλο άτομο μένει το spot, χωρίς το όνομά σου')),
@@ -137,8 +137,9 @@ PRIVACY = [
   ('Gyms: nothing about you.', 'Γυμναστήρια: τίποτα για σένα.')]],
 [('Companies that help us', 'Εταιρείες που μας βοηθούν'), [
   ('Supabase: the database, photos and sign-in. The data is stored in Frankfurt, Germany.', 'Supabase: βάση δεδομένων, φωτογραφίες και σύνδεση. Τα δεδομένα βρίσκονται στη Φρανκφούρτη, στη Γερμανία.'),
-  ('Google: signs you in.', 'Google: για τη σύνδεσή σου.'),
-  ('GitHub: delivers the app’s pages, so it sees your internet address.', 'GitHub: στέλνει τις σελίδες της εφαρμογής, άρα βλέπει τη διεύθυνσή σου στο διαδίκτυο.'),
+  ('Google: signs you in, if you choose Google.', 'Google: για τη σύνδεσή σου, αν διαλέξεις Google.'),
+  ('Resend: sends the email with your sign-in code, if you choose email. It sees your email address and that message.', 'Resend: στέλνει το email με τον κωδικό σύνδεσης, αν διαλέξεις email. Βλέπει τη διεύθυνσή σου και αυτό το μήνυμα.'),
+  ('Cloudflare: delivers the app’s pages, so it sees your internet address. At our old address, GitHub does this.', 'Cloudflare: στέλνει τις σελίδες της εφαρμογής, άρα βλέπει τη διεύθυνσή σου στο διαδίκτυο. Στην παλιά μας διεύθυνση το κάνει το GitHub.'),
   ('The notification service of your phone or browser (Google, Apple, Mozilla or Microsoft): passes on messages it can’t read.', 'Η υπηρεσία ειδοποιήσεων του κινητού ή του browser σου (Google, Apple, Mozilla ή Microsoft): μεταφέρει μηνύματα που δεν μπορεί να διαβάσει.')],
  ('Some of these companies are in the United States or can work with data from there. When that happens, the transfer must rely on the protection EU law asks for, such as an EU decision that the country or company is safe, or the EU’s standard contract clauses.',
   'Κάποιες από αυτές τις εταιρείες βρίσκονται στις ΗΠΑ ή μπορούν να επεξεργαστούν δεδομένα από εκεί. Τότε η μεταφορά πρέπει να στηρίζεται στην προστασία που ζητάει το δίκαιο της ΕΕ, όπως μια απόφαση της ΕΕ ότι η χώρα ή η εταιρεία είναι ασφαλής, ή οι τυποποιημένες συμβατικές ρήτρες της ΕΕ.'),
