@@ -20,7 +20,7 @@ const SHOPS = [
 const PERKS = false, HIDDEN = new Set(PERKS ? [] : ['rewards', 'code', 'free', 'give', 'life', 'week', 'amb']);
 const bare = o => PERKS ? o : Object.assign(o, { goal: null, guest: null, coupon: null, perk: null, shops: [], amb: null, use: null, because: [] });
 // The brand shown in the demo. Invented.
-const SAMPLEF = () => ({ name: 'VOLTRA', color: '#e8ff3c', kind: 'funded', line: 'Every 100 spots, a kid trains free for a month', done: 3411, of: 10000 });
+const SAMPLEF = () => ({ name: 'VOLTRA', color: '#e8ff3c', kind: 'powered', line: '', done: 3411, of: 10000 });
 const KEY = 'spotstreak-app-2';
 // The demo lives only at demo/. Everyone else gets the real app and nothing else.
 const DEMO = /\/demo\/(index\.html)?$/.test(location.pathname);
@@ -137,7 +137,7 @@ const okFund = f => f && /^#[0-9a-f]{6}$/i.test(f.color || '') ? f : null;
 const fname = (f, z) => `<span class="fnm" style="font-size:${Math.round(z * Math.min(1, 9 / Math.max(6, f.name.length)))}px">${esc(f.name)}</span>`;
 const fundWait = () => { const f = okFund(S.fund); return f ? `<div class="fw"><p class="m">This spot is ${f.kind === 'funded' ? 'funded' : 'powered'} by</p><span style="background:${f.color};color:${inkOn(f.color)}">${fname(f, 24)}</span></div>` : ''; };
 const num = n => Number(n).toLocaleString('en-GB');
-const fundCard = f => okFund(f) ? `<div class="gb card fc"><div class="r sb" style="background:${f.color};color:${inkOn(f.color)}"><b>${f.kind === 'funded' ? 'Funded by' : 'Powered by'}</b>${fname(f, 23)}</div><div><b class="t2">${num(f.done)} of ${num(f.of)} spots</b><i class="fbr"><i style="width:${Math.max(2, Math.min(100, f.done / f.of * 100))}%;background:${f.color}"></i></i>${f.line ? `<p class="m s2">${esc(f.line)}</p>` : ''}</div></div>` : '';
+const fundCard = f => okFund(f) ? `<div class="gb card fc"><div class="r sb" style="background:${f.color};color:${inkOn(f.color)}"><b>${f.kind === 'funded' ? 'Funded by' : 'Powered by'}</b>${fname(f, 23)}</div>${f.kind !== 'funded' ? '' : `<div><b class="t2">${num(f.done)} of ${num(f.of)} spots</b><i class="fbr"><i style="width:${Math.max(2, Math.min(100, f.done / f.of * 100))}%;background:${f.color}"></i></i>${f.line ? `<p class="m s2">${esc(f.line)}</p>` : ''}</div>`}</div>` : '';
 // ---------- Before a gym opens ----------
 // Members never see a count here, only in the message 24 hours before. The target is for the owner alone.
 const GOAL = 100;
@@ -562,7 +562,7 @@ const MSG={two_captains:'This gym already has two Captains.',has_gym:'You alread
 const fail=e=>{const m=String(e?.message||e);if(m.includes('account_closed')){shut();closed();return}console.warn('SpotStreak:',m);say(MSG[Object.keys(MSG).find(k=>m.includes(k))]||(navigator.onLine?'That didn’t work. Try again.':'You’re offline. Try again when you’re back.'))};
 // 40P01: two phones touched the same rows at the same moment and the database undid ours. Trying again is safe.
 const rpc=async(f,a={})=>{if(!sb)throw Error('offline');const w=f!=='my_state';if(w)ep++;let data,error;for(let i=0;i<4;i++){({data,error}=await sb.rpc(f,a));if(error?.code!=='40P01')break;await new Promise(r=>setTimeout(r,60+Math.random()*300))}if(w)ep++;if(error)throw error;return data};
-const lib=()=>window.supabase?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='supabase.js?v=85';x.onload=ok;x.onerror=()=>{x.remove();no(Error('offline'))};document.head.append(x)});
+const lib=()=>window.supabase?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='supabase.js?v=86';x.onload=ok;x.onerror=()=>{x.remove();no(Error('offline'))};document.head.append(x)});
 const locate=(age=60000)=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{here={p_lat:p.coords.latitude,p_lng:p.coords.longitude};lastPos=Date.now();ok(here)},()=>no(Error('no_location')),{enableHighAccuracy:true,timeout:15000,maximumAge:age}):no(Error('no_location')));
 const links=async ps=>{const now=Date.now(),miss=ps.filter(([i,p])=>U['.'+i]!==p||U[':'+i]<now);if(!miss.length)return;const{data}=await sb.storage.from('faces').createSignedUrls(miss.map(x=>x[1]),3600);miss.forEach(([i,p],k)=>{const u=data?.[k]?.signedUrl;if(u){U[i]=u;U['.'+i]=p;U[':'+i]=now+3e6}else delete U[i]})};
 // One refresh at a time. An answer that left before my last action is thrown away.
@@ -699,7 +699,7 @@ async reset(){if(S.bell)await bellOff();if(U['.me'])await sb.storage.from('faces
 alerts(){S.alerts=!S.alerts;pref({alerts:S.alerts});draw()}
 };
 // The owner's page is its own file: members never download it.
-let adm=null;const admin=()=>adm?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='admin.js?v=85';x.onload=ok;x.onerror=()=>{x.remove();no(Error('offline'))};document.head.append(x)}).then(()=>{adm={V,W,A,R,U,I,esc,svg,back,H,no,img,blank,go,draw,open,shut,say,fail,clean,ppl,KINDS,PERKS,fundCard,WHY,ymd,plus7,dayTxt,clock,rpc,links,pull,adUp,qrSvg,get canPut(){return adUrl&&!!installer},get S(){return S},get sb(){return sb}};window.spotAdmin(adm)});
+let adm=null;const admin=()=>adm?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='admin.js?v=86';x.onload=ok;x.onerror=()=>{x.remove();no(Error('offline'))};document.head.append(x)}).then(()=>{adm={V,W,A,R,U,I,esc,svg,back,H,no,img,blank,go,draw,open,shut,say,fail,clean,ppl,KINDS,PERKS,fundCard,WHY,ymd,plus7,dayTxt,clock,rpc,links,pull,adUp,qrSvg,get canPut(){return adUrl&&!!installer},get S(){return S},get sb(){return sb}};window.spotAdmin(adm)});
 A.admin=()=>admin().then(()=>A.admin(),fail);R.admin=()=>admin().then(()=>R.admin());
 const act=async(k,...v)=>{const f=S.real&&R[k];if(!f)return A[k](...v);if(busyA)return;busyA=true;try{if(!sb&&!['again','signout'].includes(k))await opened;await f(...v)}catch(e){want=null;fail(e);pull()}finally{busyA=false}};
 let beatN=0;setInterval(()=>{beatN++;if(S.real&&sb&&!document.hidden&&!['load','name','gym','wish','banned'].includes(S.scr)&&(S.live||S.sess||S.scr==='code'||['inc','add'].includes(Q?.t)||beatN%4===0))pull()},4000);
@@ -709,7 +709,7 @@ setInterval(()=>{if(S.real&&S.live&&!document.hidden){lastPos=0;wake()}},240000)
 const forgive=n=>{if(n===1&&(S.streak||S.disc)&&Date.now()-(S.offAt||0)>=56*864e5){S.offAt=Date.now();S.offBack=demoDate(56);return 0}return n};
 const roll=()=>{const now=monday();if(S.real||S.week===now)return;const a=S.week.split('-'),b=now.split('-'),weeks=Math.round((new Date(b[0],b[1]-1,b[2],12)-new Date(a[0],a[1]-1,a[2],12))/6048e5),lost=Math.max(0,weeks-(S.wk.length>1?1:0)),missed=forgive(lost);
 if(missed){S.disc=Math.max(0,S.disc-5*missed);S.streak=0}S.log.forEach(x=>x.d+=7*weeks);S.wk=S.nextUs?['start']:[];S.nextUs=false;S.away=[];S.added=false;S.live=false;S.week=now};
-if(DEMO)try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.scr&&V[o.scr])S=bare({...fresh(),...o,scr:HIDDEN.has(o.scr)?'home':o.scr})}catch{}
+if(DEMO)try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.scr&&V[o.scr])S=bare({...fresh(),...o,...(DEMO?{fund:SAMPLEF()}:{}),scr:HIDDEN.has(o.scr)?'home':o.scr})}catch{}
 roll();S.live=false;if(DEMO&&!S.fit&&S.goal&&!S.goal.won&&S.name){S.fit=true;S.streak=Math.max(S.streak,S.goal.weeks)}if(DEMO&&S.goal?.need===40)S.goal={months:1,need:30,weeks:Math.min(29,S.goal.weeks),won:null,next:null};autoOn();
 if((S.scr==='sess'&&!S.sess)||(S.scr==='code'&&!S.code)||(['done','week'].includes(S.scr)&&!S.res)||S.scr==='spotted'||S.scr==='on'||(S.scr==='who'&&!S.who)||['photo','name','gym','admin','load'].includes(S.scr))S.scr=S.name?'home':'welcome';
 draw();if(S.sess?.st==='ask')waitAns();
