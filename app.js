@@ -134,10 +134,10 @@ const KINDS = {
 // Some gyms don't allow filming. There it isn't offered.
 const kinds = () => Object.entries(KINDS).filter(([k]) => !S.real || !S.kinds || S.kinds.includes(k));
 const kic = (k, w) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${KINDS[k][2]}</svg>`;
-// People who came with your free workout and stayed. Nothing is shown while there is nobody.
+// People who came with your free workout and joined. We say only what we know: they started, not that they stayed. Nothing is shown while there is nobody.
 const because = () => {
   const l = S.real ? (S.because || []).filter(i => P[i] && !S.blocked.includes(i)) : ['nick', 'nina'], n = l.length, w = n > 2 ? `${pn(l[0])}, ${pn(l[1])} and ${n - 2} more` : l.map(pn).join(' and ');
-  return n ? `<div class="hd"><b>Because of you</b></div><div class="gb card r bcz"><span class="fs">${l.slice(0, 3).map(i => fa(i, 54)).join('')}</span><div class="f1"><b class="t2">${n === 1 ? '1 life changed' : n + ' lives changed'}</b><p class="m s2">${w} ${n === 1 ? 'trains' : 'train'} here because of you</p></div></div>` : '';
+  return n ? `<div class="hd"><b>Because of you</b></div><div class="gb card r bcz"><span class="fs">${l.slice(0, 3).map(i => fa(i, 54)).join('')}</span><div class="f1"><b class="t2">${n === 1 ? '1 first step' : n + ' first steps'}</b><p class="m s2">${w} started with your free workout</p></div></div>` : '';
 };
 const kindNow = () => { const k = S.real ? get(PREF, {}).kind : S.kind; return kinds().some(x => x[0] === k) ? k : 'spot'; };
 const manyWays = () => steps(3) + `<div class="fq kq"><div class="fqt"><h1 tabindex="-1" class="q">A spot isn’t just for heavy sets</h1><p>Someone can help you in many ways</p></div><div>${kinds().map(([k, x]) => `<div class="gb r kd"><span class="hi">${kic(k, 30)}</span><span class="f1"><b>${x[0]}</b><span class="m">${x[1]}</span></span></div>`).join('')}</div></div><div class="end stack"><button class="big" data-a="gotit">Got it</button></div>`;
@@ -424,7 +424,7 @@ const go=(s,o={})=>{if(s==='photo'){S.fc='';setTimeout(()=>faces().catch(()=>{})
 // Locking the page makes phone browsers bring their address bar back, and everything jumps. On touch we stop the finger instead.
 const TOUCH=matchMedia('(pointer:coarse)').matches;ov.addEventListener('touchmove',e=>{const b=e.target.closest?.('#box'),x=e.target.closest?.('textarea,select,#whl');if(!x&&(!b||b.scrollHeight<=b.clientHeight+1)&&e.cancelable)e.preventDefault()},{passive:false});
 let was=null;const sheetAt=()=>{const b=document.getElementById('box');return b&&{h:b.offsetHeight,t:performance.now()}};
-const open=q=>{const pv=Q?sheetAt():was&&performance.now()-was.t<450?was:null;was=null;const still=!!pv,y=q===Q&&document.getElementById('box')?.scrollTop||0;if(!Q)opener=document.activeElement;Q=q;ov.innerHTML=`<div id="bk" ${still?'class="still"':''}><div id="box" role="dialog" aria-modal="true" aria-labelledby="stt">${W[q.t](q)}</div></div>`;{const b=document.getElementById('box'),h=b.offsetHeight;if(pv&&Math.abs(h-pv.h)>2&&b.animate&&!document.querySelector('.adx')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){b.style.overflow='hidden';b.animate([{height:pv.h+'px'},{height:h+'px'}],{duration:210,easing:'cubic-bezier(.25,.8,.3,1)'}).finished.finally(()=>b.style.overflow='').catch(()=>{})}}app.inert=true;const nv=document.querySelector('nav');if(nv)nv.inert=true;if(!TOUCH)document.body.style.overflow='hidden';document.getElementById('stt')?.focus({preventScroll:true});if(y)document.getElementById('box').scrollTop=y;beat()};
+const open=q=>{const pv=Q?sheetAt():was&&performance.now()-was.t<450?was:null;was=null;const still=!!pv,y=q===Q&&document.getElementById('box')?.scrollTop||0;if(!Q)opener=document.activeElement;Q=q;{const b=document.getElementById('box');if(b){b.className='';b.parentNode.className='still';b.innerHTML=W[q.t](q)}else ov.innerHTML=`<div id="bk" ${still?'class="still"':''}><div id="box" role="dialog" aria-modal="true" aria-labelledby="stt">${W[q.t](q)}</div></div>`}{const b=document.getElementById('box'),h=b.offsetHeight;if(pv&&Math.abs(h-pv.h)>2&&b.animate&&!document.querySelector('.adx')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){b.style.overflow='hidden';b.animate([{height:pv.h+'px'},{height:h+'px'}],{duration:210,easing:'cubic-bezier(.25,.8,.3,1)'}).finished.finally(()=>b.style.overflow='').catch(()=>{})}}app.inert=true;const nv=document.querySelector('nav');if(nv)nv.inert=true;if(!TOUCH)document.body.style.overflow='hidden';document.getElementById('stt')?.focus({preventScroll:true});if(y)document.getElementById('box').scrollTop=y;beat()};
 const shut=()=>{was=sheetAt();Q=null;ov.innerHTML='';app.inert=false;const nv=document.querySelector('nav');if(nv)nv.inert=false;document.body.style.overflow='';opener?.isConnected&&opener.focus({preventScroll:true})};
 const say=t=>{to.textContent=t;clearTimeout(TT);TT=setTimeout(()=>to.textContent='',3400+Math.max(0,t.length-50)*50)};
 const later=(k,ms,f)=>{clearTimeout(T[k]);T[k]=setTimeout(f,ms)},stop=k=>clearTimeout(T[k]);
@@ -453,7 +453,9 @@ const topToday=()=>{const t=S.real?get(PREF,{}).top:S.top;return t&&t.day===ymd(
 const wear=c=>{const t={c,day:ymd(new Date)};if(S.real)pref({top:t});else S.top=t};
 // Three numbers that start and end differently.
 const nums=()=>{const o=[];while(o.length<3){const n=10+Math.floor(Math.random()*90);if(o.every(x=>x%10!==n%10&&Math.floor(x/10)!==Math.floor(n/10)))o.push(n)}const num=o[Math.floor(Math.random()*3)];return{opts:o,num,hue:num%5}};
-const pick3=(a,v)=>{buzz(15);open(Q);[...ov.querySelectorAll(`[data-a=${a}]`)].find(b=>b.dataset.v===v)?.focus({preventScroll:true})};
+// A choice only changes the marks. The sheet itself is never drawn again, so nothing blinks.
+const pick3=()=>{buzz(15);const b=document.getElementById('box');if(!b)return;const n=document.createElement('div');n.innerHTML=W[Q.t](Q);const o=[...b.querySelectorAll('button')],w=[...n.querySelectorAll('button')];if(o.length!==w.length){open(Q);return}
+  o.forEach((e,i)=>{const x=w[i];if(x.hasAttribute('aria-pressed'))e.setAttribute('aria-pressed',x.getAttribute('aria-pressed'));e.disabled=x.disabled;if(x.dataset.v!==undefined)e.dataset.v=x.dataset.v});const t=n.querySelectorAll('.qh .m');b.querySelectorAll('.qh .m').forEach((e,i)=>e.textContent=t[i].textContent)};
 const ask=(id,p)=>{shut();S.place=p;go('sess',{sess:{id,role:'taker',pl:p,st:'ask',top:topToday(),...nums()}});waitAns()};
 // The lit phone must not go dark while someone looks for it.
 let lit=null;const awake=()=>{const w=S.scr==='sess'&&S.sess?.st==='go'&&S.sess.role==='taker'&&!document.hidden;if(w&&!lit&&navigator.wakeLock){lit={};navigator.wakeLock.request('screen').then(l=>{lit=l;l.onrelease=()=>{lit=null};awake()},()=>{lit=null})}else if(!w&&lit?.release)lit.release()};
@@ -482,7 +484,7 @@ in(v){if(!S.gym||S.sess)return;if(need(['in',v]))return;if(S.wk.includes(v)){ope
 who(v){const f=S.scr;go('who',{who:v,from:['profile','people'].includes(f)?f:'home'})},
 num(v){const s=S.sess;if(+v===s.num){s.st='met';buzz([40,50,120])}else{Object.assign(s,nums());say('Not that one. The number on the phone just changed.')}draw()},seen(){S.sess.st='met';buzz([40,50,120]);draw()},
 signal(v){const s=S.sess;s.late=v==='late';s.lost=v==='lost';draw();say(v==='late'?`${pn(s.id)} knows you need 2 min.`:`We told ${pn(s.id)} to hold up the phone.`);later('r',v==='late'?12e4:3e4,()=>{if(S.sess===s){s[v]=false;if(S.scr==='sess')draw()}})},
-top(v){wear(v);pick3('top',v)},kind(v){if(S.real)pref({kind:v});else S.kind=v;pick3('kind',v)},spotat(v){Q.at=v;pick3('spotat',v)},
+top(v){wear(v);pick3()},kind(v){if(S.real)pref({kind:v});else S.kind=v;pick3()},spotat(v){Q.at=v;pick3()},
 finish(){complete()},
 cancel(){const i=S.sess.id;stop('s');stop('r');go('home',{sess:null});say(`We told ${pn(i)}. No problem.`);if(S.live)arm(15000)},
 after(){const x=S.res;x.closed?go('week'):go('home');if(x.out)later('t',1600,()=>{if(!Q&&['home','week'].includes(S.scr)){buzz([40,60,90]);open({t:'thx',id:x.id})}});if(S.live)arm(45000)},thanks(){const i=S.res.id;A.after();buzz(40);say(`${pn(i)} gets your thanks.`)},
@@ -528,7 +530,7 @@ const MSG={film_off:'This gym doesn’t allow filming. Choose something else.',l
 const fail=e=>{const m=String(e?.message||e);if(m.includes('account_closed')){shut();closed();return}console.warn('SpotStreak:',m);say(MSG[Object.keys(MSG).find(k=>m.includes(k))]||(navigator.onLine?'That didn’t work. Try again.':'You’re offline. Try again when you’re back.'))};
 // 40P01: two phones touched the same rows at the same moment and the database undid ours. Trying again is safe.
 const rpc=async(f,a={})=>{if(!sb)throw Error('offline');const w=f!=='my_state';if(w)ep++;let data,error;for(let i=0;i<4;i++){({data,error}=await sb.rpc(f,a));if(error?.code!=='40P01')break;await new Promise(r=>setTimeout(r,60+Math.random()*300))}if(w)ep++;if(error)throw error;return data};
-const lib=()=>window.supabase?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='supabase.js?v=80';x.onload=ok;x.onerror=()=>{x.remove();no(Error('offline'))};document.head.append(x)});
+const lib=()=>window.supabase?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='supabase.js?v=81';x.onload=ok;x.onerror=()=>{x.remove();no(Error('offline'))};document.head.append(x)});
 const locate=(age=60000)=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{here={p_lat:p.coords.latitude,p_lng:p.coords.longitude};lastPos=Date.now();ok(here)},()=>no(Error('no_location')),{enableHighAccuracy:true,timeout:15000,maximumAge:age}):no(Error('no_location')));
 const links=async ps=>{const now=Date.now(),miss=ps.filter(([i,p])=>U['.'+i]!==p||U[':'+i]<now);if(!miss.length)return;const{data}=await sb.storage.from('faces').createSignedUrls(miss.map(x=>x[1]),3600);miss.forEach(([i,p],k)=>{const u=data?.[k]?.signedUrl;if(u){U[i]=u;U['.'+i]=p;U[':'+i]=now+3e6}else delete U[i]})};
 // One refresh at a time. An answer that left before my last action is thrown away.
@@ -663,7 +665,7 @@ async reset(){if(S.bell)await bellOff();if(U['.me'])await sb.storage.from('faces
 alerts(){S.alerts=!S.alerts;pref({alerts:S.alerts});draw()}
 };
 // The owner's page is its own file: members never download it.
-let adm=null;const admin=()=>adm?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='admin.js?v=80';x.onload=ok;x.onerror=()=>{x.remove();no(Error('offline'))};document.head.append(x)}).then(()=>{adm={V,W,A,R,U,I,esc,svg,back,H,no,img,blank,go,draw,open,shut,say,fail,clean,ppl,KINDS,WHY,ymd,plus7,dayTxt,clock,rpc,links,pull,adUp,qrSvg,get canPut(){return adUrl&&!!installer},get S(){return S},get sb(){return sb}};window.spotAdmin(adm)});
+let adm=null;const admin=()=>adm?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='admin.js?v=81';x.onload=ok;x.onerror=()=>{x.remove();no(Error('offline'))};document.head.append(x)}).then(()=>{adm={V,W,A,R,U,I,esc,svg,back,H,no,img,blank,go,draw,open,shut,say,fail,clean,ppl,KINDS,WHY,ymd,plus7,dayTxt,clock,rpc,links,pull,adUp,qrSvg,get canPut(){return adUrl&&!!installer},get S(){return S},get sb(){return sb}};window.spotAdmin(adm)});
 A.admin=()=>admin().then(()=>A.admin(),fail);R.admin=()=>admin().then(()=>R.admin());
 const act=async(k,...v)=>{const f=S.real&&R[k];if(!f)return A[k](...v);if(busyA)return;busyA=true;try{if(!sb&&!['again','signout'].includes(k))await opened;await f(...v)}catch(e){want=null;fail(e);pull()}finally{busyA=false}};
 let beatN=0;setInterval(()=>{beatN++;if(S.real&&sb&&!document.hidden&&!['load','name','gym','wish','banned'].includes(S.scr)&&(S.live||S.sess||S.scr==='code'||['inc','add'].includes(Q?.t)||beatN%4===0))pull()},4000);
