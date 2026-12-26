@@ -1,0 +1,11 @@
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+supabase
+tools
+wrangler.jsonc
+worker.js
+README.md

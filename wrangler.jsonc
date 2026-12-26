@@ -1,0 +1,6 @@
+{
+  "name": "spotstreak",
+  "compatibility_date": "2026-12-17",
+  "main": "worker.js",
+  "assets": { "directory": ".", "binding": "ASSETS", "html_handling": "none" }
+}
