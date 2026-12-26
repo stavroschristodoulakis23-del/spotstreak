@@ -1,0 +1,30 @@
+-- The gyms of Heraklion where people train with weights. No day: coming soon. The place is saved again on the spot before a gym starts.
+insert into public.gyms (name, lat, lng, open, spot_from, spot_to)
+select v.name, v.lat, v.lng, true, time '17:00', time '21:30' from (values
+  ('Gymnasium 62 Martyron', 35.33389, 25.11446),
+  ('Vitruvian Fitness Hall', 35.33209, 25.13438),
+  ('Steel House Gym', 35.33823, 25.14598),
+  ('Underground Gym', 35.34313, 25.15780),
+  ('Tonic Fitness Academy', 35.33568, 25.16152),
+  ('Tonic Gym Knossou', 35.30872, 25.15157),
+  ('The Training Room', 35.32930, 25.13868),
+  ('Super Mario Gym', 35.33456, 25.11753),
+  ('Infinity Fitness Center', 35.33585, 25.12373),
+  ('No Rest Gym', 35.33828, 25.13070),
+  ('Solo 365', 35.32596, 25.13830),
+  ('Garage179', 35.33136, 25.11236),
+  ('Strongbull', 35.32856, 25.13833),
+  ('Brothers Fitness Studio', 35.32231, 25.14163),
+  ('Atlas Gym Gazi', 35.33343, 25.09724),
+  ('Iron Body Project', 35.33339, 25.13936),
+  ('Workout Zone Center', 35.33770, 25.13139),
+  ('Get Up Fitness Club', 35.33192, 25.13859),
+  ('Ignyte Fitness Hall', 35.33187, 25.13884),
+  ('Flow868', 35.33875, 25.12424),
+  ('House of Barbells', 35.32179, 25.15185),
+  ('Rebel Training', 35.32207, 25.13556),
+  ('Municipal Gym Pateles', 35.33017, 25.14171),
+  ('G.V. Fitness Hall', 35.32209, 25.14075),
+  ('Under Construction Training Club', 35.33636, 25.14215),
+  ('g.s.training', 35.33630, 25.13055)
+) v (name, lat, lng) where not exists (select 1 from public.gyms g where lower(g.name) = lower(v.name));
