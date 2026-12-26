@@ -31,6 +31,7 @@ TERMS = [
  ('Lifting weights can cause serious injury, even with a spotter.', 'Τα βάρη μπορούν να προκαλέσουν σοβαρό τραυματισμό, ακόμα και με spotter.'),
  [('Only lift what you can handle, and only spot what you can hold.', 'Σήκωνε μόνο όσα μπορείς, και κάνε spot μόνο σε όσα μπορείς να κρατήσεις.'),
   ('Before you start, agree on the lift, the number of reps and when to help.', 'Πριν ξεκινήσετε, συμφωνήστε την άσκηση, τις επαναλήψεις και πότε χρειάζεται βοήθεια.'),
+  ('If someone films your set, it’s on your own phone. Keep other people out of the video, and follow your gym’s rules about filming.', 'Αν κάποιος τραβήξει το σετ σου σε βίντεο, το κάνει με το δικό σου κινητό. Προσέχετε να μη φαίνονται άλλοι, και ακολουθείτε τους κανόνες του γυμναστηρίου για τα βίντεο.'),
   ('Use safety bars or a rack whenever you can.', 'Χρησιμοποιείτε μπάρες ασφαλείας ή rack όποτε γίνεται.'),
   ('Either of you can say no or stop at any moment, for any reason.', 'Ο καθένας μπορεί να πει όχι ή να σταματήσει όποτε θέλει, για οποιονδήποτε λόγο.'),
   ('Don’t train or spot if you’re ill, injured, or have had alcohol or drugs.', 'Μην προπονείσαι και μην κάνεις spot αν είσαι άρρωστος, τραυματισμένος ή έχεις πιει αλκοόλ ή πάρει ουσίες.'),
