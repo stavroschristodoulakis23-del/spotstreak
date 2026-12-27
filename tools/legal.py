@@ -1,6 +1,6 @@
 """Writes terms.html, privacy.html, ambassador.html and their Greek versions. Run: python3 tools/legal.py
 Fill these three before the public launch. Until then the pages say that they are not in force."""
-NAME = ('', '')   # full name in English and in Greek. A private person until there is a business
+NAME = ('Stavros Christodoulakis', 'Σταύρος Χριστοδουλάκης')   # full name in English and in Greek. A private person until there is a business
 ADDRESS = ('', '')   # business address, when there is one
 EMAIL = 'hello@spotstreak.com'     # contact address, also CONTACT in app.js
 DATE = ('27 December 2026', '27 Δεκεμβρίου 2026')
