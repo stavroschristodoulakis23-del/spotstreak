@@ -18,12 +18,13 @@ def page(path, title, desc, body, extra=''):
 li = lambda i, t, s='': f'<li><i>{i}</i><div>{t}{f"<span>{s}</span>" if s else ""}</div></li>'
 steps = lambda *a: '<ol>' + ''.join(li(n + 1, *x) for n, x in enumerate(a)) + '</ol>'
 mail = 'mailto:hello@spotstreak.com?subject=' + quote('Captain') + '&body=' + quote('Θέλω να γίνω Captain.\r\n\r\nΌνομα:\r\nGym:\r\nΠόσες φορές την εβδομάδα πάω:\r\nΤι ώρα συνήθως:\r\nInstagram ή κινητό:\r\n')
+LAW = '<p class="n" style="margin-top:14px"><a href="../terms-el.html">Όροι χρήσης</a> &nbsp; <a href="../privacy-el.html">Απόρρητο</a></p>'
 three = lambda t, *a: f'<h2>{t}</h2><ol>' + ''.join(li(n + 1, *x) for n, x in enumerate(a)) + '</ol>'
 page('captain', 'Γίνε Captain του gym σου', 'Ψάχνουμε Captain σε κάθε gym του Ηρακλείου.', f'''<main class="cap"><div class="w">Spot<b>Streak</b></div><h1>Γίνε <span class="o">Captain</span><br>του gym σου</h1><p class="s">Το SpotStreak σου δείχνει ποιος προσφέρεται να σου κάνει spot, εκείνη την ώρα.</p>
 {three("Σου ταιριάζει αν", ("4+ προπονήσεις τη βδομάδα", "Απόγευμα, 5 με 9:30"), ("Μιλάς εύκολα με κόσμο",), ("Είσαι 18 και πάνω",))}
-{three("Η αποστολή σου", ("5 άτομα σε κάθε προπόνηση",), ("Σκανάρουν το QR σου",), ("10 προπονήσεις και ξεκινάμε",))}
+{three("Η αποστολή σου", ("Φέρνεις 5 άτομα σε κάθε προπόνηση", "Για 10 προπονήσεις, και ξεκινάμε"), ("Τους δείχνεις το QR σου", "Το ανοίγουν με την κάμερα και γράφονται"), ("Μένεις μέχρι να τελειώσουν", "Φωτογραφία, εικονίδιο στο κινητό, ειδοποιήσεις"))}
 {three("Τι κερδίζεις", ("Προβολή", "Σε βλέπει πρώτο όλο το gym"), ("Γνωριμίες", "Σε μαθαίνουν όλοι στο gym"), ("Συνεισφέρεις στο όραμα", "Κανείς μόνος του στο gym"))}
-<p class="n">Εθελοντικό, χωρίς αμοιβή. Σταματάς όποτε θέλεις.{'' if INSTA else ' Αν δεν ανοίγει το κουμπί: <a href="mailto:hello@spotstreak.com">hello@spotstreak.com</a>'}</p></main><div class="bt"><a href="{f'https://ig.me/m/{INSTA}' if INSTA else mail}">Θέλω να γίνω Captain</a></div>''')
+<p class="n">Εθελοντικό, χωρίς αμοιβή. Σταματάς όποτε θέλεις. Κρατάμε όσα μας γράψεις μόνο για να σου απαντήσουμε, το πολύ 3 μήνες.{'' if INSTA else ' Αν δεν ανοίγει το κουμπί: <a href="mailto:hello@spotstreak.com">hello@spotstreak.com</a>'}</p>{LAW}</main><div class="bt"><a href="{f'https://ig.me/m/{INSTA}' if INSTA else mail}">Θέλω να γίνω Captain</a></div>''')
 
 # The step pictures come from app.js, so they always match the app.
 import json, re, subprocess
@@ -37,7 +38,7 @@ def phone(path, name, browser, steps, other, oname, js):
 <div class="tip" id="ig" hidden><b>Είσαι μέσα σε άλλη εφαρμογή</b><span>Πάτα το κουμπί κάτω και θα ανοίξει στο {browser}. Αν δεν γίνει, πάτα τις τρεις τελείες πάνω δεξιά και διάλεξε άνοιγμα στον browser.</span></div>
 <h2>Πρώτα γράφεσαι</h2><p class="s">Πάτα το κουμπί κάτω. Μπαίνεις με Google ή email, διαλέγεις gym και βάζεις φωτογραφία.</p>
 <h2>Μετά το βάζεις στο κινητό</h2><ol class="how">{steps}</ol>
-<p class="n">Το εικονίδιο χρειάζεται για να σε ειδοποιούμε όταν ανοίξει το gym σου. Για 18 ετών και πάνω.</p><p class="n">Έχεις {oname}; <a href="../{other}/">Πάτα εδώ</a>. Κόλλησες; <a href="mailto:hello@spotstreak.com">hello@spotstreak.com</a></p></main><div class="bt"><a id="go" href="https://spotstreak.com/">Άνοιξε το SpotStreak</a></div>
+<p class="n">Το εικονίδιο χρειάζεται για να σε ειδοποιούμε όταν ανοίξει το gym σου. Για 18 ετών και πάνω.</p><p class="n">Έχεις {oname}; <a href="../{other}/">Πάτα εδώ</a>. Κόλλησες; <a href="mailto:hello@spotstreak.com">hello@spotstreak.com</a></p>{LAW}</main><div class="bt"><a id="go" href="https://spotstreak.com/">Άνοιξε το SpotStreak</a></div>
 <script>(()=>{{const U=navigator.userAgent,$=i=>document.getElementById(i);if(/instagram|FBAN|FBAV|FB_IAB|messenger|tiktok|musical_ly|bytedance|snapchat/i.test(U)){{$('ig').hidden=false;$('go').href='{'x-safari-https://spotstreak.com/' if path == 'iphone' else 'intent://spotstreak.com/#Intent;scheme=https;package=com.android.chrome;end'}'}}{js}}})()</script>''', '<meta name="robots" content="noindex">')
 phone('android', 'Android', 'Chrome', step(1, 'add', 'Πάτα <em>Add to my phone</em>', 'Βγαίνει μόλις βάλεις φωτογραφία') + step(2, 'topdots', 'Δεν σε ρώτησε;', 'Τρεις τελείες πάνω δεξιά, μετά <em>Προσθήκη στην αρχική οθόνη</em>') + step(3, 'icon', 'Άνοιξέ το από το εικονίδιο', 'Πάτα «Yes, tell me» και είσαι μέσα'), 'iphone', 'iPhone', '')
 phone('iphone', 'iPhone', 'Safari', step(1, '#more', 'Τρεις τελείες, μετά <em>Κοινή χρήση</em>', 'Κάτω δεξιά στο Safari') + step(1, '#low', 'Πάτα <em>Κοινή χρήση</em>', 'Κάτω στη μέση, στο Safari').replace('<li', '<li hidden', 1) + step(2, 'list', '<em>Προσθήκη στην οθόνη Αφετηρίας</em>', 'Κατέβα λίγο για να το βρεις') + step(3, 'add', 'Πάτα <em>Προσθήκη</em>', 'Πάνω δεξιά') + step(4, 'icon', 'Άνοιξέ το από το εικονίδιο', 'Μπες άλλη μία φορά και πάτα «Yes, tell me»'), 'android', 'Android', "const v=+(U.match(/version\\/(\\d+)/i)?.[1]||26);if(v<26){$('low').hidden=false;$('more').hidden=true}")
