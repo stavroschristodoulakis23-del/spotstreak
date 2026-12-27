@@ -1,5 +1,5 @@
 """Writes terms.html, privacy.html, ambassador.html and their Greek versions. Run: python3 tools/legal.py
-Fill these three before the public launch. Until then the pages say "test version"."""
+Fill these three before the public launch. Until then the pages say that they are not in force."""
 NAME = ''      # full name, or company name and form
 ADDRESS = ''   # postal address
 EMAIL = 'hello@spotstreak.com'     # contact address, also CONTACT in app.js
@@ -8,8 +8,8 @@ DATE = ('27 December 2026', '27 Δεκεμβρίου 2026')
 READY = NAME and ADDRESS and EMAIL
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 WHO = (f'{NAME}, {ADDRESS}. Email: {MAIL}', f'{NAME}, {ADDRESS}. Email: {MAIL}') if READY else (
-    f'Email: {MAIL}. The name and address of the person responsible are added here before SpotStreak opens to the public.',
-    f'Email: {MAIL}. Το όνομα και η διεύθυνση του υπευθύνου μπαίνουν εδώ πριν ανοίξει το SpotStreak για το κοινό.')
+    f'Email: {MAIL}. Name and address: to be filled in.',
+    f'Email: {MAIL}. Όνομα και διεύθυνση: συμπληρώνονται.')
 WRITE = (f'write to {MAIL}', f'γράψε στο {MAIL}') if EMAIL else ('write to the address at the top of this page', 'γράψε στη διεύθυνση στην αρχή αυτής της σελίδας')
 
 TERMS = [
@@ -65,9 +65,8 @@ TERMS = [
  ('A Captain is a member we chose. They are shown first at their gym, with the hours they are usually there, and they invite the first people before it opens.',
   'Ο Captain είναι ένα μέλος που διαλέξαμε εμείς. Φαίνεται πρώτος στο γυμναστήριό του, με τις ώρες που πάει συνήθως, και προσκαλεί τον πρώτο κόσμο πριν ανοίξει.'),
  [('It is voluntary and unpaid. There are no duties and no hours to keep, and a Captain can stop at any moment.', 'Είναι εθελοντικό και χωρίς αμοιβή. Δεν υπάρχουν καθήκοντα ούτε υποχρεωτικές ώρες, και ο Captain σταματάει όποτε θέλει.'),
-  ('A Captain invites only adults, politely and by the rules of the gym, and never pushes anyone to join, add a photo or turn on notifications. What a Captain sees about the people who joined is only for helping them finish.', 'Ο Captain προσκαλεί μόνο ενήλικες, ευγενικά και με τους κανόνες του γυμναστηρίου, και δεν πιέζει κανέναν να γραφτεί, να βάλει φωτογραφία ή να ανοίξει ειδοποιήσεις. Όσα βλέπει για όσους γράφτηκαν είναι μόνο για να τους βοηθήσει να τελειώσουν.'),
+  ('A Captain invites only adults, politely and only where the gym allows it, and never pushes anyone to join, add a photo or turn on notifications. What a Captain sees about the people who joined is only for helping them finish.', 'Ο Captain προσκαλεί μόνο ενήλικες, ευγενικά και μόνο όπου το επιτρέπει το γυμναστήριο, και δεν πιέζει κανέναν να γραφτεί, να βάλει φωτογραφία ή να ανοίξει ειδοποιήσεις. Όσα βλέπει για όσους γράφτηκαν είναι μόνο για να τους βοηθήσει να τελειώσουν.'),
   ('They don’t work for SpotStreak or for the gym, aren’t trainers here, and don’t speak for either of them.', 'Δεν εργάζονται για το SpotStreak ή το γυμναστήριο, δεν είναι προπονητές εδώ και δεν μιλούν εκ μέρους τους.'),
-  ('They invite people politely, once, and only where the gym allows it.', 'Προσκαλούν τον κόσμο ευγενικά, μία φορά, και μόνο όπου το επιτρέπει το γυμναστήριο.'),
   ('We can say no to a request without a reason, change the day a gym opens, hide or close a gym, and choose or remove a Captain.', 'Μπορούμε να πούμε όχι σε μια αίτηση χωρίς να εξηγήσουμε, να αλλάξουμε την ημέρα που ανοίγει ένα γυμναστήριο, να το κρύψουμε ή να το κλείσουμε, και να ορίσουμε ή να αφαιρέσουμε έναν Captain.')]],
 [('Your photo and name', 'Η φωτογραφία και το όνομά σου'),
  ('They stay yours. You only let us store them and show them to other members the way the Privacy policy says, while you have an account.',
@@ -135,7 +134,6 @@ PRIVACY = [
   ('One person, for one spot: which area of the gym you’re in and the colour of your top.', 'Ένα άτομο, για ένα spot: σε ποιο σημείο του γυμναστηρίου είσαι και τι χρώμα φοράς.'),
   ('A friend you invited: your first name when you join. And the friend who invited you sees yours.', 'Όποιος σε προσκάλεσε: το μικρό σου όνομα όταν μπεις. Και εσύ βλέπεις το δικό του.'),
   ('Someone who scans your Add your spotter code or opens its link: your first name, before they join. It works for one person, for 24 hours.', 'Όποιος σκανάρει τον κωδικό σου από το Add your spotter ή ανοίγει το link του: το μικρό σου όνομα, πριν γραφτεί. Ισχύει για ένα άτομο και για 24 ώρες.'),
-  ('Someone you give a free workout to: your first name and your gym, on the page of the invitation.', 'Όποιος παίρνει από σένα μια δωρεάν προπόνηση: το μικρό σου όνομα και το γυμναστήριό σου, στη σελίδα της πρόσκλησης.'),
   ('The person who runs SpotStreak: your name, email, photo, gym, number of spots and reports, but only to run the service, check a report or answer you.', 'Όποιος διαχειρίζεται το SpotStreak: όνομα, email, φωτογραφία, γυμναστήριο, αριθμό spots και αναφορές, αλλά μόνο για να λειτουργεί η υπηρεσία, να ελέγξει μια αναφορά ή να σου απαντήσει.'),
   ('Gyms: nothing about you.', 'Γυμναστήρια: τίποτα για σένα.')]],
 [('Companies that help us', 'Εταιρείες που μας βοηθούν'), [
@@ -156,7 +154,7 @@ PRIVACY = [
   f'Μπορείς να μας ζητήσεις αντίγραφο των δεδομένων σου, να τα διορθώσουμε, να τα διαγράψουμε, να περιορίσουμε τη χρήση τους ή να σου τα δώσουμε σε αρχείο που μπορείς να πάρεις αλλού. Μπορείς να αντιταχθείς όταν στηριζόμαστε σε έννομο συμφέρον. Μπορείς να πάρεις πίσω μια συγκατάθεση όποτε θέλεις, και ό,τι έγινε πριν παραμένει νόμιμο. Για όλα αυτά, {WRITE[1]}. Απαντάμε μέσα σε έναν μήνα, δωρεάν.'),
  ('You can also complain to the data protection authority of your country. In Greece: Hellenic Data Protection Authority, Kifisias 1-3, 115 23 Athens, dpa.gr.',
   'Μπορείς επίσης να κάνεις καταγγελία στην αρχή προστασίας δεδομένων της χώρας σου. Στην Ελλάδα: Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα, Κηφισίας 1-3, 115 23 Αθήνα, dpa.gr.'),
- ('No computer makes decisions about you on its own.', 'Κανένας υπολογιστής δεν παίρνει μόνος του αποφάσεις για σένα.')],
+ ('A computer never closes your account. Only live can stop by itself, in the two cases the Terms describe, and a person looks at it if you ask.', 'Κανένας υπολογιστής δεν κλείνει τον λογαριασμό σου. Μόνο το live μπορεί να σταματήσει αυτόματα, στις δύο περιπτώσεις που γράφουν οι Όροι, και το ξανακοιτάει άνθρωπος αν το ζητήσεις.')],
 [('Deleting your account', 'Διαγραφή λογαριασμού'),
  ('In the app: Profile, the three dots, Delete my account. Your profile, photo and weeks are deleted right away. Copies we keep for safety disappear within a few weeks.',
   'Στην εφαρμογή: Profile, οι τρεις τελείες, Delete my account. Το προφίλ, η φωτογραφία και οι εβδομάδες σου διαγράφονται αμέσως. Τα αντίγραφα ασφαλείας σβήνονται μέσα σε λίγες εβδομάδες.')],
@@ -200,7 +198,7 @@ def block(b, k):
     until = b['rows'][0][2][k]
     return ''.join(f'<div class="t"><b>{a[k]}</b><p>{w[k]}</p><p><i>{until}:</i> {u[k][0].lower() + u[k][1:]}</p></div>' for a, w, u in b['rows'][1:])
 def page(name, title, parts, k):
-    draft = ['Test version, not yet in force. A lawyer reviews it before the public launch.', 'Δοκιμαστική έκδοση, δεν ισχύει ακόμα. Ελέγχεται από δικηγόρο πριν ανοίξει για το κοινό.'][k]
+    draft = ['Final text. It takes effect when the name and address of the person responsible are filled in below.', 'Τελικό κείμενο. Ισχύει μόλις συμπληρωθούν παρακάτω το όνομα και η διεύθυνση του υπευθύνου.'][k]
     date = f'<p>{DATE[k]}{"" if READY else ". " + draft}</p>'
     other = f'<a href="{name}{"-el" if k == 0 else ""}.html" hreflang="{["el", "en"][k]}">{["Ελληνικά", "English"][k]}</a>'
     body = ''.join(f'<h2>{p[0][k]}</h2>' + ''.join(block(b, k) for b in p[1:]) for p in parts)
