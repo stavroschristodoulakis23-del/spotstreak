@@ -1,7 +1,7 @@
-importScripts('el.js?v=114');
+importScripts('el.js?v=115');
 // To release a change: raise the number here and in the ?v= of index.html.
-const CACHE = 'spotstreak-114';
-const FILES = ['./', 'style.css?v=114', 'el.js?v=114', 'app.js?v=114', 'supabase.js?v=114', 'privacy.html', 'privacy-el.html', 'terms.html', 'terms-el.html', 'ambassador.html', 'ambassador-el.html', 'manifest.webmanifest', 'admin.webmanifest', 'icons/demo-192.png', 'icons/admin-192.png', 'icons/icon-192.png', 'icons/badge-96.png', 'img/gym.jpg', 'img/google.png', 'figtree.woff2', 'fonts/manrope-greek.woff2',
+const CACHE = 'spotstreak-115';
+const FILES = ['./', 'style.css?v=115', 'el.js?v=115', 'app.js?v=115', 'supabase.js?v=115', 'privacy.html', 'privacy-el.html', 'terms.html', 'terms-el.html', 'ambassador.html', 'ambassador-el.html', 'manifest.webmanifest', 'admin.webmanifest', 'icons/demo-192.png', 'icons/admin-192.png', 'icons/icon-192.png', 'icons/badge-96.png', 'img/gym.jpg', 'img/google.png', 'figtree.woff2', 'fonts/manrope-greek.woff2',
   ...['anton', 'pacifico', 'fraunces', 'unbounded'].map(f => `fonts/${f}.woff2`),
   ...['george', 'maria', 'alex', 'elena', 'nick', 'dora', 'stavros', 'nina', 'sofia', 'leo', 'chris'].map(n => `img/${n}.jpg`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
