@@ -3,8 +3,8 @@
 var EL_TR = (() => {
   const D = {}, add = t => t.trim().split('\n').forEach(x => { const i = x.indexOf(' = '); D[x.slice(0, i)] = x.slice(i + 3); });
   add(`
-Just say when = Θέλεις spot;
-See who in your gym is offering to spot you. = Δες ποιος προσφέρεται τώρα στο gym σου
+Just say when = Μην ψάχνεις για spot
+See who in your gym is offering to spot you. = Δες ποιος προσφέρεται ήδη στο gym σου
 Continue with Google = Σύνδεση με Google
 Continue with email = Σύνδεση με email
 By continuing you accept the = Με τη σύνδεση δέχεσαι τους
