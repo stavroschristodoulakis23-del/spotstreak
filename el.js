@@ -208,7 +208,7 @@ Go live = Μπες live
 No one live yet = Κανείς live ακόμα
 First one here = Πρώτος εδώ
 Someone new? = Κάνατε spot;
-You gave or got a spot = Πρόσθεσέ το εδώ
+You gave or got a spot = Κι ας μην έχει SpotStreak
 Add = QR
 Add someone new = Πρόσθεσε κάποιον καινούργιο
 I’m in = Πάμε
@@ -246,19 +246,15 @@ people helped = έχει βοηθήσει
 Live now = Live τώρα
 Not live now = Όχι live τώρα
 Unblock = Κατάργηση αποκλεισμού
-What do you need? = Τι χρειάζεσαι;
+What’s the plan? = Τι κάνουμε;
 Quick spot = Γρήγορο spot
-Quick spot: = Γρήγορο spot:
-someone behind you for one set = κάποιος πίσω σου σε ένα σετ
-Take turns = Σετ εναλλάξ
-Take turns: = Σετ εναλλάξ:
-share the exercise, set by set = την ίδια άσκηση, ένα σετ ο καθένας
-Help with form = Έλεγχος τεχνικής
-Help with form: = Έλεγχος τεχνικής:
-someone checks how you lift = κάποιος κοιτάει την τεχνική σου
-Film my set = Βίντεο στο σετ
-Film my set: = Βίντεο στο σετ:
-someone films you on your phone = σε τραβάει με το δικό σου κινητό
+someone behind you for one set = «Έλα λίγο πίσω μου, για ένα σετ»
+Take turns = Εναλλάξ
+share the exercise, set by set = «Ένα σετ εσύ, ένα εγώ»
+Help with form = Τσεκ τεχνικής
+someone checks how you lift = «Δες λίγο αν το κάνω σωστά»
+Film my set = Βίντεο
+someone films you on your phone = «Τράβα με ένα βίντεο στο σετ»
 Where are you? = Πού είσαι;
 Your top today? = Τι μπλούζα φοράς;
 Bench press = Πάγκος
@@ -271,7 +267,7 @@ Dumbbell area = Αλτήρες
 Dumbbells = Αλτήρες
 Cables = Τροχαλίες
 Treadmills = Διάδρομοι
-Entrance = Είσοδος
+Entrance = Ρεσεψιόν
 Somewhere else = Κάπου αλλού
 At the gym = Στο gym
 Black = Μαύρη
@@ -631,7 +627,7 @@ Dec = Δεκ
 Heraklion = Ηράκλειο
 `);
   // Places with the right little word in front, for "at the bench press" and "go to the bench press".
-  const AT = { 'bench press': 'στον πάγκο', 'incline bench': 'στον επικλινή πάγκο', 'smith machine': 'στο Smith', 'pull-up bar': 'στο μονόζυγο', 'dumbbell area': 'στους αλτήρες', dumbbells: 'στους αλτήρες', cables: 'στις τροχαλίες', treadmills: 'στους διαδρόμους', entrance: 'στην είσοδο' };
+  const AT = { 'bench press': 'στον πάγκο', 'incline bench': 'στον επικλινή', 'squat rack': 'στο rack', 'leg press': 'στο leg press', 'smith machine': 'στο Smith', 'pull-up bar': 'στο μονόζυγο', 'dumbbell area': 'στους αλτήρες', dumbbells: 'στους αλτήρες', cables: 'στις τροχαλίες', treadmills: 'δίπλα στους διαδρόμους', entrance: 'μπροστά στη ρεσεψιόν' };
   const at = p => p === 'your place' ? 'στη θέση σου' : AT[p.replace(/^the /, '').toLowerCase()] || 'στο ' + p.replace(/^the /, '');
   // A Greek name tells whether it takes ο or η. A name in English letters goes without.
   let names = {};
@@ -667,7 +663,7 @@ Heraklion = Ηράκλειο
     [/^(.+) is waiting for you$/, (_, n) => `${The(n)} σε περιμένει`],
     [/^Coach at (.+)$/, 'Coach στο $1'],
     [/^You blocked (.+)$/, (_, n) => `Απέκλεισες ${him(n)}`],
-    [/^Ask (.+)$/, (_, n) => `Spot με ${him(n)}`],
+    [/^Ask (.+)$/, (_, n) => `Εσύ και ${the(n)}`],
     [/^Only (.+) will see it$/, (_, n) => `Θα το δει μόνο ${the(n)}`],
     [/^Asking (.+)$/, (_, n) => `Το λέμε ${to(n)}`],
     [/^You’re at (the .+|your place)$/, (_, p) => `Είσαι ${at(p)}`],
@@ -806,6 +802,8 @@ Heraklion = Ηράκλειο
   const t1 = t => { if (Object.prototype.hasOwnProperty.call(D, t)) return D[t]; if (names[t]) return names[t]; for (const [r, f] of R) if (r.test(t)) return t.replace(r, f); return null; };
   // Gives Greek for a line, or the line itself when it has none. White space around it stays.
   const tr = t => { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(t), k = m[2].replace(/\s+/g, ' '); if (!/[A-Za-z]{2}/.test(k)) return t; const g = t1(k); if (g == null) return t; back.set(g, k); return m[1] + g + m[3]; };
+  // On the buttons a place answers "Πού είσαι;": Στον πάγκο.
+  tr.at = p => { if (back.has(p) || !/[A-Za-z]{2}/.test(p)) return p; const g = at(p); const t = g[0].toUpperCase() + g.slice(1); back.set(t, p); return t; };
   tr.names = o => { names = o; };
   // The English of a line that was turned into Greek, for the few buttons whose text is also their value.
   tr.en = t => back.get(t) ?? t;
