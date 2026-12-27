@@ -140,6 +140,7 @@ PRIVACY = [
   ('Supabase: the database, photos and sign-in. The data is stored in Frankfurt, Germany.', 'Supabase: βάση δεδομένων, φωτογραφίες και σύνδεση. Τα δεδομένα βρίσκονται στη Φρανκφούρτη, στη Γερμανία.'),
   ('Google: signs you in, if you choose Google.', 'Google: για τη σύνδεσή σου, αν διαλέξεις Google.'),
   ('Cloudflare and Google (Gmail): receive the emails you write to us.', 'Cloudflare και Google (Gmail): λαμβάνουν τα email που μας στέλνεις.'),
+  ('Meta (Instagram): carries the messages you send us there, under its own terms.', 'Meta (Instagram): μεταφέρει τα μηνύματα που μας στέλνεις εκεί, με τους δικούς της όρους.'),
   ('Resend: sends the email with your sign-in code, if you choose email. It sees your email address and that message.', 'Resend: στέλνει το email με τον κωδικό σύνδεσης, αν διαλέξεις email. Βλέπει τη διεύθυνσή σου και αυτό το μήνυμα.'),
   ('Cloudflare: delivers the app’s pages, so it sees your internet address. At our old address, GitHub does this.', 'Cloudflare: στέλνει τις σελίδες της εφαρμογής, άρα βλέπει τη διεύθυνσή σου στο διαδίκτυο. Στην παλιά μας διεύθυνση το κάνει το GitHub.'),
   ('The notification service of your phone or browser (Google, Apple, Mozilla or Microsoft): passes on messages it can’t read.', 'Η υπηρεσία ειδοποιήσεων του κινητού ή του browser σου (Google, Apple, Mozilla ή Microsoft): μεταφέρει μηνύματα που δεν μπορεί να διαβάσει.')],

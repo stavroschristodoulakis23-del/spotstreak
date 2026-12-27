@@ -2,7 +2,7 @@
 The pictures come from tools/shots.py. Run: python3 tools/pages.py
 INSTA: the Instagram name. While it is empty, the Captain button writes an email."""
 from urllib.parse import quote
-INSTA = ''
+INSTA = 'spotstreak'
 CSS = '''@font-face{font-family:M;src:url(../fonts/manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}@font-face{font-family:M;src:url(../fonts/manrope-greek.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0370-03FF}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}html,body{height:100%;overflow:hidden}body{font-family:M,system-ui,sans-serif;background:radial-gradient(340px 260px at 92% 0,#ff7a1244,transparent 70%),#0a0b0e;color:#fff;letter-spacing:-.03em;line-height:1.2;-webkit-text-size-adjust:100%;display:flex;flex-direction:column;height:100svh}
 header{padding:14px 20px 0;max-width:480px;width:100%;margin:0 auto}.w{font-size:19px;font-weight:800}.w b,.o{color:#ff9430}
@@ -23,7 +23,7 @@ page('captain', 'Γίνε Captain του gym σου', 'Ψάχνουμε Captain 
 {three("Σου ταιριάζει αν", "Πας 4+ φορές τη βδομάδα, 5 με 9:30", "Μιλάς εύκολα με κόσμο", "Είσαι 18 και πάνω")}
 {three("Η αποστολή σου", "50 λήψεις της εφαρμογής", "5 άτομα σε κάθε προπόνηση", "Πλήρες προφίλ, μπροστά σου")}
 {three("Τι κερδίζεις", "Προβολή σε όλο το gym", "Γνωριμίες", "Συνεισφέρεις στο όραμα")}
-<p class="n">Εθελοντικό, χωρίς αμοιβή. Κρατάμε όσα μας γράψεις το πολύ 3 μήνες. hello@spotstreak.com<br>{LAW}</p></main><footer><a class="b" href="{f"https://ig.me/m/{INSTA}" if INSTA else mail}">Θέλω να γίνω Captain</a></footer>''', cls=' class="t"')
+<p class="s" style="margin-top:16px">Γράψε μας το όνομά σου, το gym σου και τι ώρα πας.</p><p class="n">Εθελοντικό, χωρίς αμοιβή. Κρατάμε όσα μας γράψεις το πολύ 3 μήνες. hello@spotstreak.com<br>{LAW}</p></main><footer><a class="b" href="{f"https://ig.me/m/{INSTA}" if INSTA else mail}">Θέλω να γίνω Captain</a></footer>''', cls=' class="t"')
 # Only the installation. What comes after it, the app says itself.
 def phone(path, name, browser, where, first, js):
     out = card('Πρώτα', f'Άνοιξέ το στο {browser}', '', 'Εδώ μέσα δεν γίνεται εγκατάσταση. Πάτα το κουμπί κάτω.', '<img src="../icons/icon-192.png" alt="" width="130" style="border-radius:28px;margin:60px auto">', ' id="ig" hidden')
