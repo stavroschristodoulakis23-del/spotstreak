@@ -21,7 +21,7 @@ mail = 'mailto:hello@spotstreak.com?subject=' + quote('Captain') + '&body=' + qu
 three = lambda t, *a: f'<h2>{t}</h2><ol>' + ''.join(f'<li><i>{n + 1}</i><span>{x}</span></li>' for n, x in enumerate(a)) + '</ol>'
 # The link in the Instagram profile. It keeps its old address, so the profile never breaks.
 page('captain', 'Φέρε το SpotStreak στο gym σου', 'Δες ποιος προσφέρεται για spot, στο gym σου.', f'''<main><h1>Φέρε το στο <span class="o">gym σου</span></h1><p class="s">Το SpotStreak δείχνει ποιος προσφέρεται να σου κάνει spot, εκείνη την ώρα.</p>
-{three("Πας σε gym;", "Πάτα «Το θέλω στο gym μου»", "Γράψε ποιο είναι", "Πες το και σε φίλους. Λέμε στο gym πόσοι το θέλετε")}
+{three("Πας σε gym;", "Πάτα «Το θέλω στο gym μου»", "Γράψε το gym και το email σου", "Σου γράφουμε μόλις ανοίξει εκεί")}
 {three("Έχεις gym;", "Τα μέλη σου γνωρίζονται μεταξύ τους", "Χαρίζουν προπονήσεις σε φίλους τους", "Ξεκινάς με ένα QR στη ρεσεψιόν")}
 <p class="n">Το gym μαθαίνει μόνο πόσοι, ποτέ ποιοι. Δωρεάν για τα μέλη, από 18 ετών. hello@spotstreak.com<br>{LAW}</p></main><footer><a class="b" href="https://spotstreak.com/?ask">Το θέλω στο gym μου</a><a class="x" href="{f"https://ig.me/m/{INSTA}" if INSTA else mail}">Έχω gym</a></footer>''', cls=' class="t"')
 # Only the installation. What comes after it, the app says itself.

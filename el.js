@@ -52,6 +52,14 @@ Nothing is recorded = Δεν γράφει τίποτα
 Open your phone’s camera and point it at the QR. = Άνοιξε την κάμερα του κινητού και σκάναρε το QR.
 We can’t open the camera. Use your phone’s camera app on the QR. = Η κάμερα δεν ανοίγει από εδώ. Σκάναρε το QR με την κάμερα του κινητού.
 That’s not a SpotStreak QR. = Αυτό δεν είναι QR του SpotStreak.
+Be the first to know when it opens at your gym = Μάθε πρώτος πότε ανοίγει στο gym σου
+We write to you only about this = Θα σου γράψουμε μόνο γι’ αυτό
+Your gym = Το gym σου
+Tell me = Ειδοποίησέ με
+For adults, 18 and over. = Από 18 ετών.
+Done = Έγινε
+We email you as soon as it opens at = Θα σου στείλουμε email μόλις ανοίξει στο
+Check your email address. = Κοίταξε ξανά το email σου.
 Which gym? = Ποιο gym;
 Not here yet? We ask them for you. = Δεν υπάρχει; Τους μιλάμε εμείς.
 Type its name = Γράψε το όνομά του
@@ -849,6 +857,7 @@ Heraklion = Ηράκλειο
     [/^We changed your profile$/, /^You’re at (.+) now\.$/, (t, x) => ['Άλλαξε το gym σου', `Από εδώ και πέρα είσαι στο ${x[1]}.`]],
     [/^We changed your profile$/, /^Your name is (.+) now\.$/, (t, x) => ['Άλλαξε το όνομά σου', `Από εδώ και πέρα φαίνεσαι ως ${x[1]}.`]],
     [/^A spot doesn’t count any more$/, /with (.+)\.$/, (t, x) => ['Αφαιρέθηκε ένα spot', x[1] === 'someone' ? 'Δεν μετράει πια.' : `Αυτό με ${him(x[1])} δεν μετράει πια.`]],
+    [/^Your gym is here$/, /^(.+) is on SpotStreak\./, (t, x) => ['Το SpotStreak ήρθε στο gym σου', `Άνοιξε στο ${x[1]}. Μπες από τους πρώτους.`]],
     [/^New report$/, /./, () => ['Νέα αναφορά', 'Άνοιξε το Admin για να τη διαβάσεις.']],
   ];
   tr.push = (t, b) => { for (const [p, q, f] of P) { const m = p.exec(t), x = m && q.exec(b || ''); if (x) return f(m, x); } return [tr(t), tr(b || '')]; };
