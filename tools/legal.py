@@ -1,15 +1,14 @@
 """Writes terms.html, privacy.html, ambassador.html and their Greek versions. Run: python3 tools/legal.py
 Fill these three before the public launch. Until then the pages say that they are not in force."""
-NAME = ''      # full name, or company name and form
-ADDRESS = ''   # postal address
+NAME = ('', '')   # full name in English and in Greek. A private person until there is a business
+ADDRESS = ('', '')   # business address, when there is one
 EMAIL = 'hello@spotstreak.com'     # contact address, also CONTACT in app.js
 DATE = ('27 December 2026', '27 Δεκεμβρίου 2026')
 
-READY = NAME and ADDRESS and EMAIL
+READY = NAME[1] and EMAIL
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
-WHO = (f'{NAME}, {ADDRESS}. Email: {MAIL}', f'{NAME}, {ADDRESS}. Email: {MAIL}') if READY else (
-    f'Email: {MAIL}. Name and address: to be filled in.',
-    f'Email: {MAIL}. Όνομα και διεύθυνση: συμπληρώνονται.')
+WHO = tuple(f'{NAME[k]}{", " + ADDRESS[k] if ADDRESS[k] else ""}. Email: {MAIL}' for k in (0, 1)) if READY else (
+    f'Email: {MAIL}. Name: to be filled in.', f'Email: {MAIL}. Όνομα: συμπληρώνεται.')
 WRITE = (f'write to {MAIL}', f'γράψε στο {MAIL}') if EMAIL else ('write to the address at the top of this page', 'γράψε στη διεύθυνση στην αρχή αυτής της σελίδας')
 
 TERMS = [
@@ -103,7 +102,7 @@ PRIVACY = [
 [('Who is responsible', 'Ποιος είναι υπεύθυνος'), (WHO[0], WHO[1])],
 [('What we keep, why, and for how long', 'Τι κρατάμε, γιατί και για πόσο'), {'rows': [
   (('What', 'Τι'), ('Why', 'Γιατί'), ('Until', 'Μέχρι')),
-  (('Your email address. If you sign in with Google, also your name and profile picture link from Google', 'Το email σου. Αν συνδέεσαι με Google, και το όνομα και ο σύνδεσμος φωτογραφίας από τη Google'), ('To sign you in. Members never see your email or your Google picture. (Contract)', 'Για να συνδέεσαι. Τα μέλη δεν βλέπουν ποτέ το email ή τη φωτογραφία της Google. (Σύμβαση)'), ('You delete your account', 'Διαγράψεις τον λογαριασμό')),
+  (('Your email address. If you sign in with Google, also your name and profile picture link from Google', 'Το email σου. Αν συνδέεσαι με Google, και το όνομα και ο σύνδεσμος φωτογραφίας από τη Google'), ('To sign you in. Members never see your email or your Google picture. (Contract)', 'Για να συνδέεσαι. Τα μέλη δεν βλέπουν ποτέ το email ή τη φωτογραφία της Google. (Σύμβαση)'), ('You delete your account. If you never finished signing up, write to us and we delete it', 'Διαγράψεις τον λογαριασμό. Αν δεν τελείωσες την εγγραφή, γράψε μας και το σβήνουμε')),
   (('First name, photo and gym', 'Μικρό όνομα, φωτογραφία και γυμναστήριο'), ('So the person you meet can find you. (Contract)', 'Για να σε βρει το άτομο που θα συναντήσεις. (Σύμβαση)'), ('You delete your account, or change them', 'Διαγράψεις τον λογαριασμό ή τα αλλάξεις')),
   (('Year of birth', 'Έτος γέννησης'), ('To check that you’re 18 or older. Nobody else sees it. (Legitimate interest: keeping minors out)', 'Για να ελέγξουμε ότι είσαι 18 και πάνω. Δεν το βλέπει κανείς άλλος. (Έννομο συμφέρον: να μη μπαίνουν ανήλικοι)'), ('You delete your account', 'Διαγράψεις τον λογαριασμό')),
   (('Your spots: with whom, when, what kind, which area of the gym, and if a brand funded it', 'Τα spots σου: με ποιον, πότε, τι είδους, σε ποιο σημείο του γυμναστηρίου και αν το στήριξε εταιρεία'), ('To count your weeks and show you your history. (Contract)', 'Για να μετράμε τις εβδομάδες σου και να βλέπεις το ιστορικό σου. (Σύμβαση)'), ('You delete your account. The other person keeps the spot, without your name', 'Διαγράψεις τον λογαριασμό. Στο άλλο άτομο μένει το spot, χωρίς το όνομά σου')),
@@ -199,7 +198,7 @@ def block(b, k):
     until = b['rows'][0][2][k]
     return ''.join(f'<div class="t"><b>{a[k]}</b><p>{w[k]}</p><p><i>{until}:</i> {u[k][0].lower() + u[k][1:]}</p></div>' for a, w, u in b['rows'][1:])
 def page(name, title, parts, k):
-    draft = ['Final text. It takes effect when the name and address of the person responsible are filled in below.', 'Τελικό κείμενο. Ισχύει μόλις συμπληρωθούν παρακάτω το όνομα και η διεύθυνση του υπευθύνου.'][k]
+    draft = ['Final text. It takes effect when the name of the person responsible is filled in below.', 'Τελικό κείμενο. Ισχύει μόλις συμπληρωθεί παρακάτω το όνομα του υπευθύνου.'][k]
     date = f'<p>{DATE[k]}{"" if READY else ". " + draft}</p>'
     other = f'<a href="{name}{"-el" if k == 0 else ""}.html" hreflang="{["el", "en"][k]}">{["Ελληνικά", "English"][k]}</a>'
     body = ''.join(f'<h2>{p[0][k]}</h2>' + ''.join(block(b, k) for b in p[1:]) for p in parts)
