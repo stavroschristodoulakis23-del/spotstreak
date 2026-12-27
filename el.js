@@ -371,7 +371,9 @@ Your friend gets this = Ο φίλος σου θα πάρει αυτό
 In the real app it opens in your messages, and you can change it. = Στην κανονική εφαρμογή ανοίγει στα μηνύματά σου, και μπορείς να το αλλάξεις.
 Then it opens like any other app, and it can tell you when someone needs a spot. = Ανοίγει σαν όλες τις εφαρμογές, και σε ειδοποιεί όταν κάποιος σου λέει πάμε.
 Then it opens like any other app, and it can tell you when your gym starts. = Ανοίγει σαν όλες τις εφαρμογές, και σε ειδοποιεί όταν ξεκινήσει το gym σου.
-They came = Ήρθε
+They came = Ήρθε, χάρη σε σένα
+Only your photo is missing. Add it and you’re ready. = Λείπει μόνο η φωτογραφία σου. Βάλ’ τη και μπήκες.
+Add your photo now, so you can go live. = Βάλε τώρα φωτογραφία, για να μπεις live.
 You made that happen. Show them around. = Εσύ το έκανες. Δείξε του τα κατατόπια.
 I will = Πάω
 On iPhone, that’s how we can tell you when someone is in. = Στο iPhone, μόνο έτσι μπορούμε να σε ειδοποιούμε.
@@ -574,10 +576,10 @@ A friend joins = Μπαίνει φίλος
 The day moves = Αλλάζει η μέρα
 Maria needs a spot = Η Μαρία λέει πάμε
 They joined with your link. = Μπήκε με το link σου.
-One week to go = Σε μία εβδομάδα
-One hour to go = Σε μία ώρα
+One week to go = Έμεινε μία εβδομάδα
+One hour to go = Έμεινε μία ώρα
 We checked your report = Είδαμε την αναφορά σου
-We closed that account. = Κλείσαμε τον λογαριασμό.
+We closed that account. = Κλείσαμε εκείνον τον λογαριασμό.
 We didn’t close the account. You still won’t see each other. = Δεν κλείσαμε τον λογαριασμό. Δεν θα βλέπετε όμως ο ένας τον άλλον.
 We removed that photo and asked for a new one. = Αφαιρέσαμε τη φωτογραφία και ζητήσαμε νέα.
 Open SpotStreak to see why. = Άνοιξε το SpotStreak για να δεις γιατί.
@@ -589,7 +591,7 @@ Stay where you are. = Μείνε εκεί που είσαι.
 Open SpotStreak and hold up your phone. = Άνοιξε το SpotStreak και κράτα ψηλά το κινητό.
 You can change someone’s life = Μπορείς να αλλάξεις μια ζωή
 You earned one free workout to give. = Κέρδισες μία δωρεάν προπόνηση να χαρίσεις.
-You started it. = Εσύ το ξεκίνησες.
+You started it. = Μπήκε με το link σου.
 You’re a coach on SpotStreak = Είσαι coach στο SpotStreak
 Go live when you’re free to spot. = Μπες live όποτε μπορείς να κάνεις spot.
 Still training? = Προπονείσαι ακόμα;
@@ -671,6 +673,7 @@ Heraklion = Ηράκλειο
     [/^Go to (the .+)$/, (_, p) => `Πήγαινε ${at(p)}`],
     [/^Find (.+)$/, (_, n) => `Βρες ${him(n)}`],
     [/^Stay where you are: (.+)\.$/, (_, p) => `Μείνε ${at(p)}.`],
+    [/^(Quick spot|Take turns|Help with form|Film my set), (.+)\. Tap to answer\.$/, (_, k, p) => { const a = at(p); return `${k === 'Quick spot' ? a[0].toUpperCase() + a.slice(1) : D[k] + ', ' + a}. Πάτα για να απαντήσεις.`; }],
     [/^(.+)\. Tap to answer\.$/, (_, p) => `${D[p] || p}. Πάτα για να απαντήσεις.`],
     [/^(.+) is on the way$/, (_, n) => `${The(n)} έρχεται`],
     [/^(.+) can’t find you$/, (_, n) => `${The(n)} δεν σε βρίσκει`],
@@ -711,11 +714,11 @@ Heraklion = Ηράκλειο
     [/^1 friend is in$/, 'Μπήκε 1 φίλος'],
     [/^(\d+) friends are in$/, 'Μπήκαν $1 φίλοι'],
     [/^You’re No\. (\d+)$/, 'Είσαι το Νο $1'],
-    [/^of (\d+)$/, 'από $1'],
+    [/^of (\d+) people$/, 'από $1 άτομα'],
     [/^Step (\d) of (\d)$/, 'Βήμα $1 από $2'],
-    [/^(\d+) more, today$/, 'Λείπουν $1, σήμερα'],
-    [/^(\d+) more, opens tomorrow$/, 'Λείπουν $1, ανοίγει αύριο'],
-    [/^(\d+) more, (\d+) days left$/, 'Λείπουν $1, μένουν $2 μέρες'],
+    [/^(\d+) more, today$/, 'Λείπουν $1 για τον στόχο, σήμερα'],
+    [/^(\d+) more, opens tomorrow$/, 'Λείπουν $1 για τον στόχο, ανοίγει αύριο'],
+    [/^(\d+) more, (\d+) days left$/, 'Λείπουν $1 για τον στόχο, μένουν $2 μέρες'],
     [new RegExp(`^Opens (${DAY}), (${CLK})$`, 'i'), (_, d, c) => `Ανοίγει ${day(d.toLowerCase() === 'today' ? 'today' : d.toLowerCase() === 'tomorrow' ? 'tomorrow' : d)}, ${clk(c)}`],
     [/^Opens (.+), (\d+) of (\d+) ready$/, (_, d, a, b) => `Ανοίγει ${day(d)}, ${a} από ${b} έτοιμοι`],
     [new RegExp(`^Opens (${DAY})$`), (_, d) => `Ανοίγει ${day(d)}`],
@@ -725,6 +728,7 @@ Heraklion = Ηράκλειο
     [new RegExp(`^First spots (${DAY}), (${CLK})$`), (_, d, c) => `Πρώτα spots ${day(d)}, ${clk(c)}`],
     [new RegExp(`^Spots start (${DAY}), (${CLK})$`), (_, d, c) => `Τα spots ξεκινούν ${day(d)}, ${clk(c)}`],
     [/^Spots open (.+)$/, (_, d) => `Τα spots ανοίγουν ${day(d.replace(/^at /, ''))}`],
+    [/^See you (\w+) at (.+)\.$/, (_, d, g) => `Τα λέμε ${day(d)} στο ${g}.`],
     [/^See you (.+?) at (.+)$/, (_, d, c) => `Τα λέμε ${day(d)}, ${clk(c)}`],
     [/^See you (.+)$/, (_, d) => `Τα λέμε ${day(d)}`],
     [/^(\d+) are coming (.+)$/, (_, n, d) => +n === 1 ? `Έρχεται 1, ${day(d)}` : `Έρχονται ${n}, ${day(d)}`],
@@ -774,6 +778,11 @@ Heraklion = Ηράκλειο
     [/^Tap the three dots, then$/, 'Πάτα τις τρεις τελείες, μετά'],
     [/^No\. (\d+), (.+)$/, (_, n, t) => `Νο ${n}, ${t1(t) || t}`],
     // Notifications
+    [/^Bring a friend from your gym\. First spots (.+)\.$/, (_, d) => `Φέρε έναν φίλο από το gym. Πρώτα spots ${day(d)}.`],
+    [/^Half way: (\d+) ready$/, 'Είμαστε στα μισά: $1 άτομα'],
+    [/^If each of you brings one, (.+) is full\.$/, 'Αν φέρει ο καθένας έναν, φτάσαμε τον στόχο.'],
+    [/^Who from (.+) is still missing\? Send them your link\.$/, 'Ποιος λείπει από το $1; Στείλ’ του το link σου.'],
+    [/^(\d+) ready\. It’s full on$/, 'Φτάσαμε τα $1 άτομα'],
     [/^New day: (.+)$/, (_, d) => 'Νέα μέρα: ' + day(d)],
     [/^We start (.+) at (.+)$/, (_, d, c) => `Ξεκινάμε ${day(d)}, ${clk(c)}`],
     [/^(?:See who’s ready to spot|Be one of the first to go live) at (.+)\.$/, 'Μπες από τους πρώτους live στο $1.'],
@@ -781,8 +790,8 @@ Heraklion = Ηράκλειο
     [/^First spots at (.+)\.$/, 'Τα πρώτα spots στο $1.'],
     [/^Pack your bag\. First spots at (.+)\.$/, (_, c) => `Ετοίμασε τον σάκο σου. Πρώτα spots στις ${clk(c)}.`],
     [/^Bring your training partner\. First spots (.+)\.$/, (_, d) => `Φέρε κι αυτόν που προπονείσαι μαζί. Πρώτα spots: ${day(d)}.`],
-    [/^(\d+) people are in at (.+)\.$/, '$1 άτομα είναι ήδη στο $2.'],
-    [/^Only (\d+) to go$/, 'Λείπουν μόνο $1'],
+    [/^(\d+) people are in at (.+)\.$/, '$1 άτομα από το $2 μπήκαν ήδη.'],
+    [/^Only (\d+) to go$/, 'Λείπουν μόνο $1 άτομα'],
     [/^Bring a friend and (.+) opens\.$/, 'Φέρε έναν φίλο, και το $1 ανοίγει.'],
     [/^(.+) is open$/, 'Το $1 άνοιξε'],
     [/^You did it: (.+)$/, (_, t) => 'Τα κατάφερες: ' + t1(t)],
@@ -804,6 +813,46 @@ Heraklion = Ηράκλειο
   const tr = t => { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(t), k = m[2].replace(/\s+/g, ' '); if (!/[A-Za-z]{2}/.test(k)) return t; const g = t1(k); if (g == null) return t; back.set(g, k); return m[1] + g + m[3]; };
   // On the buttons a place answers "Πού είσαι;": Στον πάγκο.
   tr.at = p => { if (back.has(p) || !/[A-Za-z]{2}/.test(p)) return p; const g = at(p); const t = g[0].toUpperCase() + g.slice(1); back.set(t, p); return t; };
+  // Notifications are written as a pair, so that the title alone says what happened and the text says what to do.
+  const DA = { Monday: 'τη Δευτέρα', Tuesday: 'την Τρίτη', Wednesday: 'την Τετάρτη', Thursday: 'την Πέμπτη', Friday: 'την Παρασκευή', Saturday: 'το Σάββατο', Sunday: 'την Κυριακή' };
+  const on = t => { const m = /^(\w+)(?: (\d+) (\w+))?$/.exec(t.trim()); if (!m) return day(t); const w = m[1][0].toUpperCase() + m[1].slice(1); return (DA[w] || D[m[1].toLowerCase()] || day(m[1])) + (m[2] ? ` ${m[2]} ${D[m[3]] || m[3]}` : ''); };
+  const cap = t => t[0].toUpperCase() + t.slice(1), pm = CLK;
+  const P = [
+    [/^(.+) is in$/, /^(Quick spot|Take turns|Help with form|Film my set), (.+)\. Tap to answer\.$/, (t, x) => [`${The(t[1])} λέει πάμε για ${x[1] === 'Take turns' ? 'σετ εναλλάξ' : 'spot'}`, `Είναι ${at(x[2])}. Πάτα για να απαντήσεις.`]],
+    [/^(.+) is on the way$/, /./, t => [`${The(t[1])} έρχεται`, 'Άνοιξε το SpotStreak και σήκωσε το κινητό, για να σε βρει.']],
+    [/^(.+) is in after this set$/, /./, t => [`${The(t[1])} έρχεται σε λίγο`, 'Τελειώνει πρώτα το σετ. Περίπου 2 λεπτά.']],
+    [/^(.+) needs 2 min$/, /./, t => [`${The(t[1])} θα αργήσει 2 λεπτά`, 'Έρχεται. Μείνε εκεί που είσαι.']],
+    [/^(.+) can’t find you$/, /./, t => [`${The(t[1])} σε ψάχνει`, 'Άνοιξε το SpotStreak και σήκωσε ψηλά το κινητό.']],
+    [/^Spot cancelled$/, /./, () => ['Το spot ακυρώθηκε', 'Κανένα πρόβλημα, το streak σου δεν επηρεάζεται.']],
+    [/^Spot done$/, /^It counts for you and (.+)\.$/, (t, x) => ['Το spot έγινε', `Εσύ και ${the(x[1])}. Δες το streak σου.`]],
+    [/^(.+) says thanks$/, /./, t => [`${The(t[1])} σου λέει ευχαριστώ`, 'Για το spot που έκανες.']],
+    [/^Still training\?$/, /./, () => ['Είσαι ακόμα στο gym;', 'Πάτα για να μείνεις live. Αλλιώς κλείνει μόνο του.']],
+    [/^You’re not live any more$/, /./, () => ['Δεν είσαι πια live', 'Κάποιος σου είπε πάμε και δεν απάντησες. Μπες ξανά όποτε θέλεις.']],
+    [RegExp(`^We start (.+) at (${pm})$`), /^First spots at (.+)\.$/, (t, x) => [`Ανοίγουμε ${on(t[1])} στις ${clk(t[2])}`, `Τότε ξεκινάνε τα spots στο ${x[1]}.`]],
+    [RegExp(`^New day: (.+), (${pm})$`), /^First spots at (.+)\.$/, (t, x) => ['Άλλαξε η μέρα που ανοίγουμε', `Τα λέμε ${on(t[1])} στις ${clk(t[2])}, στο ${x[1]}.`]],
+    [/^Half way: (\d+) ready$/, /./, t => [`Μπήκαν ήδη ${t[1]} άτομα`, 'Είμαστε στα μισά. Φέρε κι εσύ έναν φίλο.']],
+    [/^Only (\d+) to go$/, /^Who from (.+) is still missing/, (t, x) => [+t[1] === 1 ? 'Λείπει μόνο 1 άτομο' : `Λείπουν μόνο ${t[1]} άτομα`, `Ξέρεις κάποιον από το ${x[1]}; Στείλε το link σου.`]],
+    [/^(\d+) ready\. It’s full on$/, /^See you (\w+) at (.+)\.$/, (t, x) => [`Φτάσαμε τα ${t[1]} άτομα!`, `Τα λέμε ${on(x[1])} στο ${x[2]}.`]],
+    [/^One week to go$/, RegExp(`First spots (.+), (${pm})\\.$`), (t, x) => ['Ανοίγουμε σε μία εβδομάδα', `Τα λέμε ${on(x[1])} στις ${clk(x[2])}. Φέρε κι έναν φίλο.`]],
+    [/^One week to go$/, /./, () => ['Ανοίγουμε σε μία εβδομάδα', 'Λείπει μόνο η φωτογραφία σου. Βάλ’ τη τώρα.']],
+    [RegExp(`^(Today|Tomorrow), (${pm})$`), /./, (t, x) => [`Ανοίγουμε ${on(t[1])} στις ${clk(t[2])}`, x[0] && /photo/.test(x.input) ? 'Βάλε φωτογραφία από τώρα, για να μπορείς να μπεις live.' : x.input.replace(/^(\d+) people are in at (.+)\.$/, 'Μπήκαν ήδη $1 άτομα από το $2.').replace(/^First spots at (.+)\.$/, 'Σε περιμένουμε στο $1.')]],
+    [/^One hour to go$/, RegExp(`(${pm})\\.$`), (t, x) => ['Ανοίγουμε σε μία ώρα', `Πάρε τον σάκο σου. Τα λέμε στις ${clk(x[1])}.`]],
+    [/^It’s on$/, / at (.+)\.$/, (t, x) => ['Ανοίξαμε!', `Είσαι στο ${x[1]}; Μπες live και δες ποιος είναι διαθέσιμος.`]],
+    [/^(.+) (?:joined|is in)$/, /./, (t, x) => [`${The(t[1])} μπήκε στο SpotStreak`, /both of you/.test(x.input) ? 'Το spot σας μέτρησε και για τους δύο.' : /first spot is with you/.test(x.input) ? 'Το πρώτο spot το έκανε μαζί σου.' : 'Ήρθε από το link σου.']],
+    [/^You did it: (\d+) free months?$/, /front desk of (.+)\.$/, (t, x) => [`Κέρδισες ${+t[1] === 1 ? '1 μήνα' : t[1] + ' μήνες'} δώρο`, `Δείξε το στη ρεσεψιόν του ${x[1]}.`]],
+    [/^You can change someone’s life$/, /./, () => ['Μπορείς να αλλάξεις μια ζωή', 'Κέρδισες μία δωρεάν προπόνηση, για να τη χαρίσεις.']],
+    [/^They came$/, /./, () => ['Η πρόσκλησή σου έπιασε τόπο', 'Μόλις ήρθε στο gym για την πρώτη προπόνηση. Πήγαινε να πεις ένα γεια.']],
+    [/^Someone waited for you$/, /./, () => ['Κάποιος σε περίμενε για spot', 'Αν δεν προλαβαίνεις, πάτα «Δεν μπορώ τελικά». Δεν χάνεις τίποτα.']],
+    [/^No live for (\d+) days?$/, /, (\d+) times/, (t, x) => [`Δεν μπαίνεις live για ${t[1]} ${+t[1] === 1 ? 'μέρα' : 'μέρες'}`, `Αυτόν τον μήνα είπες πάμε ${x[1]} φορές και δεν πήγες.`]],
+    [/^Add a new photo$/, /./, () => ['Χρειάζεται νέα φωτογραφία', 'Βάλε μία που να φαίνεται καθαρά το πρόσωπό σου.']],
+    [/^We checked your report$/, /./, (t, x) => ['Εξετάσαμε την αναφορά σου', /photo/.test(x.input) ? 'Αφαιρέσαμε τη φωτογραφία και ζητήσαμε νέα.' : /didn’t/.test(x.input) ? 'Ο λογαριασμός μένει ανοιχτός, αλλά δεν θα βλέπετε ο ένας τον άλλον.' : 'Κλείσαμε τον λογαριασμό που ανέφερες.']],
+    [/^Your account is closed$/, /./, () => ['Ο λογαριασμός σου έκλεισε', 'Άνοιξε το SpotStreak για να δεις τον λόγο.']],
+    [/^We changed your profile$/, /^You’re at (.+) now\.$/, (t, x) => ['Άλλαξε το gym σου', `Από εδώ και πέρα είσαι στο ${x[1]}.`]],
+    [/^We changed your profile$/, /^Your name is (.+) now\.$/, (t, x) => ['Άλλαξε το όνομά σου', `Από εδώ και πέρα φαίνεσαι ως ${x[1]}.`]],
+    [/^A spot doesn’t count any more$/, /with (.+)\.$/, (t, x) => ['Αφαιρέθηκε ένα spot', x[1] === 'someone' ? 'Δεν μετράει πια.' : `Αυτό με ${him(x[1])} δεν μετράει πια.`]],
+    [/^New report$/, /./, () => ['Νέα αναφορά', 'Άνοιξε το Admin για να τη διαβάσεις.']],
+  ];
+  tr.push = (t, b) => { for (const [p, q, f] of P) { const m = p.exec(t), x = m && q.exec(b || ''); if (x) return f(m, x); } return [tr(t), tr(b || '')]; };
   tr.names = o => { names = o; };
   // The English of a line that was turned into Greek, for the few buttons whose text is also their value.
   tr.en = t => back.get(t) ?? t;
