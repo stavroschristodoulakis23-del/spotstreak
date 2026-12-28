@@ -167,6 +167,18 @@ You won’t know when we open = Μάθε πρώτος πότε ανοίγει
 You won’t know who wants a spot = Μάθε ποιος θέλει spot
 Notifications are off = Ειδοποιήσεις κλειστές
 Turn on = Άνοιγμα
+this week = αυτή την εβδομάδα
+week done = η εβδομάδα έκλεισε
+the first one’s on us = το πρώτο από εμάς
+1 day = 1 μέρα
+week = εβδομάδα
+weeks = εβδομάδες
+Done, it happened = Έγινε
+They didn’t come = Δεν ήρθε
+They come to you = Έρχεται εκεί που είσαι
+Wave, so they see you = Κούνα το χέρι σου, να σε δει
+If they came, it counts for you both. = Αν ήρθε, μετράει και στους δύο.
+It counts for you both. = Μετράει και στους δύο.
 One step left = Ένα βήμα ακόμα
 Put it on your phone = Βάλ’ το στο κινητό σου
 Show me = Πώς;
@@ -298,7 +310,6 @@ You met = Βρεθήκατε
 Now go lift. One of you taps when it’s done. = Καλή προπόνηση! Μόλις τελειώσετε, το πατάει ένας από τους δύο.
 Spot done = Το spot έγινε
 It didn’t happen = Δεν έγινε
-Hold it up = Κράτα το κινητό ψηλά
 Wave your phone = Κούνα το κινητό σου
 Can’t make it = Δεν μπορώ τελικά
 They know = Το ξέρει
@@ -312,7 +323,7 @@ Your week is finished. You can spot each other again, but it won’t add to your
 You can spot each other again, but it won’t add to your streak. For that, you need someone else. = Μπορείτε να κάνετε κι άλλο spot, αλλά δεν μετράει στο streak. Για να μετρήσει, χρειάζεσαι άλλον.
 Try again in a minute. = Δοκίμασε ξανά σε ένα λεπτό.
 Back to the list = Πίσω στη λίστα
-1 of 2 this week = 1 από 2 αυτή την εβδομάδα
+1/2 this week = 1/2 αυτή την εβδομάδα
 Your week was already done = Η εβδομάδα σου είχε ήδη κλείσει
 Your week needs someone new = Χρειάζεσαι και άλλο άτομο
 2 spots with 2 people = 2 spots με 2 άτομα
@@ -463,6 +474,19 @@ Privacy and safety = Απόρρητο και ασφάλεια
 Language = Γλώσσα
 Admin (sample) = Admin (δείγμα)
 Test controls = Δοκιμές
+Try it = Δοκιμές
+You ask = Λες εσύ πάμε
+They ask you = Σου λένε πάμε
+At the door = Τοποθεσία
+Hourglass = Κλεψύδρα
+My first spot today = Πρώτο spot της μέρας
+My second spot today = Δεύτερο spot της μέρας
+They can’t find me = Δεν με βρίσκει
+They didn’t show up = Δεν ήρθε
+I forgot to tap Done = Ξέχασα το «Έγινε»
+Someone says let’s go = Κάποιος μου λέει πάμε
+I’m not at the gym = Δεν είμαι στο gym
+My location is off = Κλειστή τοποθεσία
 Leave the demo = Έξοδος από το demo
 Blocked people = Αποκλεισμένοι
 Nobody = Κανείς
@@ -473,7 +497,6 @@ The request closed. = Το αίτημα έκλεισε.
 No worries, we asked someone else. = Κανένα πρόβλημα, το είπαμε σε άλλον.
 You’re live today. = Είσαι live για σήμερα.
 Done. You can change it in Settings. = Έγινε. Το αλλάζεις από τις Ρυθμίσεις.
-Not that one. The number on the phone just changed. = Όχι αυτό. Ο αριθμός στο κινητό μόλις άλλαξε.
 Good. Thanks for telling us. = Ωραία. Ευχαριστούμε που μας το είπες.
 Sorry about that. Thanks for telling us. = Λυπούμαστε. Ευχαριστούμε που μας το είπες.
 Link copied. = Το link αντιγράφηκε.
@@ -597,7 +620,6 @@ We need a clear photo of your face. = Χρειαζόμαστε μια καθαρ
 A spot doesn’t count any more = Ένα spot δεν μετράει πια
 We changed your profile = Αλλάξαμε το προφίλ σου
 Stay where you are. = Μείνε εκεί που είσαι.
-Open SpotStreak and hold up your phone. = Άνοιξε το SpotStreak και κράτα ψηλά το κινητό.
 You can change someone’s life = Μπορείς να αλλάξεις μια ζωή
 You earned one free workout to give. = Κέρδισες μία δωρεάν προπόνηση να χαρίσεις.
 You started it. = Μπήκε με το link σου.
@@ -654,8 +676,10 @@ Heraklion = Ηράκλειο
   const DAY = '(?:on )?(?:today|tomorrow|(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|\\d{1,2} [A-Z][a-z]{2})(?: \\d{1,2} [A-Z][a-z]{2})?', CLK = '\\d{1,2}(?::\\d\\d)? [AP]M';
   const R = [
     [/^(\d+) ready to spot you$/, (_, n) => n + (+n === 1 ? ' διαθέσιμος' : ' διαθέσιμοι') + ' για spot'],
-    [/^(\d+) of (\d+) spots this week$/, '$1 από $2 spots'],
-    [/^(\d+) days left$/, 'Σε $1 μέρες'],
+    [/^(\d+\/2) spots this week$/, '$1 spots αυτή την εβδομάδα'],
+    [/^(\d+\/2) spots$/, '$1 spots'],
+    [/^(\d+) days$/, '$1 μέρες'],
+    [/^(\d+) days left$/, 'Μένουν $1 μέρες'],
     [/^New week (.+)$/, (_, d) => 'Νέα εβδομάδα: ' + day(d)],
     [/^(\d+) weeks? to go$/, (_, n) => `σε ${n} ${wk(n)}`],
     [/^(\d+) free months$/, '$1 μήνες δώρο'],
@@ -684,15 +708,15 @@ Heraklion = Ηράκλειο
     [/^Stay where you are: (.+)\.$/, (_, p) => `Μείνε ${at(p)}.`],
     [/^(Quick spot|Take turns|Help with form|Film my set), (.+)\. Tap to answer\.$/, (_, k, p) => { const a = at(p); return `${k === 'Quick spot' ? a[0].toUpperCase() + a.slice(1) : D[k] + ', ' + a}. Πάτα για να απαντήσεις.`; }],
     [/^(.+)\. Tap to answer\.$/, (_, p) => `${D[p] || p}. Πάτα για να απαντήσεις.`],
-    [/^(.+) is on the way$/, (_, n) => `${The(n)} έρχεται`],
+    [/^(.+) is on the way$/, (_, n) => `Έρχεται ${the(n)}`],
+    [/^At (the .+|your place)$/, (_, p) => { const a = at(p); return a[0].toUpperCase() + a.slice(1); }],
+    [/^([A-Z][a-z]+) top$/, (_, c) => `${c === 'Colourful' ? 'Πολύχρωμη' : D[c] || c} μπλούζα`],
     [/^(.+) can’t find you$/, (_, n) => `${The(n)} δεν σε βρίσκει`],
     [/^(.+) needs 2 min$/, (_, n) => `${The(n)} θέλει 2 λεπτά`],
     [/^(.+) needs a spot$/, (_, n) => `${The(n)} λέει πάμε`],
     [/^(.+) is in after this set$/, (_, n) => `${The(n)} έρχεται μετά από αυτό το σετ`],
     [/^(.+), right now$/, (_, p) => `${D[p] || p}, τώρα`],
     [/^(.+), ([a-z]+) top$/, (_, n, c) => `${nm(n)}, ${c === 'colourful' ? 'πολύχρωμη' : (D[c[0].toUpperCase() + c.slice(1)] || c).toLowerCase()} μπλούζα`],
-    [/^Found (.+)\? Tap the number you see$/, (_, n) => `Βρήκες ${him(n)}; Πάτα τον αριθμό που βλέπεις`],
-    [/^Your number is (.*)$/, 'Ο αριθμός σου είναι $1'],
     [/^Demo: (.+) sees it$/, (_, n) => `Demo: το βλέπει ${the(n)}`],
     [/^Demo: it shows (\d+)$/, 'Demo: δείχνει $1'],
     [/^You helped (.+) today$/, (_, n) => `Έκανες spot ${to(n)}`],
@@ -703,7 +727,6 @@ Heraklion = Ηράκλειο
     [/^(.+) says thanks$/, (_, n) => `${The(n)} σου λέει ευχαριστώ`],
     [/^(.+) gets your thanks\.$/, (_, n) => `Το ευχαριστώ πήγε ${to(n)}.`],
     [/^Did (.+) come\?$/, (_, n) => `Ήρθε ${the(n)};`],
-    [/^Your spot closed without the number\. If you met, next time (.+) taps it, so it counts\.$/, (_, n) => `Το spot έκλεισε χωρίς τον αριθμό. Αν βρεθήκατε, την άλλη φορά να τον πατήσει ${the(n)}, για να μετρήσει.`],
     [/^No live until (.+)$/, (_, d) => `Χωρίς live μέχρι ${day(d)}`],
     [/^(.+) is mid-set$/, (_, n) => `${The(n)} κάνει σετ τώρα`],
     [/^(.+) is ready now\.$/, (_, n) => `${The(n)} μπορεί τώρα.`],
@@ -711,7 +734,6 @@ Heraklion = Ηράκλειο
     [/^(.+) knows you need 2 min\.$/, (_, n) => `${The(n)} ξέρει ότι θέλεις 2 λεπτά.`],
     [/^(.+) knows you finish your set first\.$/, (_, n) => `${The(n)} ξέρει ότι τελειώνεις πρώτα το σετ.`],
     [/^(.+) only sees that you are mid-set\.$/, (_, n) => `${The(n)} βλέπει μόνο ότι κάνεις σετ.`],
-    [/^We told (.+) to hold up the phone\.$/, (_, n) => `Είπαμε ${to(n)} να κρατήσει ψηλά το κινητό.`],
     [/^We told (.+)\. No problem\.$/, (_, n) => `Το είπαμε ${to(n)}. Κανένα πρόβλημα.`],
     [/^(.+) can’t make it\.$/, (_, n) => `${The(n)} δεν μπορεί τελικά.`],
     [/^(.+) from your crew is live$/, (_, n) => `${The(n)} από το crew σου είναι live`],
@@ -719,7 +741,9 @@ Heraklion = Ηράκλειο
     [/^(.+) won’t be told\. You won’t see each other again\.$/, (_, n) => `${The(n)} δεν θα το μάθει. Δεν θα ξαναδείτε ο ένας τον άλλον.`],
     [/^Remind (.+)$/, 'Αποστολή υπενθύμισης'],
     [/^You and (.+) are ready$/, (_, n) => `Εσύ και ${the(n)} είστε έτοιμοι`],
+    [/^We told (.+) to wave\.$/, (_, n) => `Είπαμε ${to(n)} να κουνήσει το χέρι.`],
     [/^You and (\d+) more (.+)$/, (_, n, d) => `Εσύ και άλλοι ${n}, ${day(d)}`],
+    [/^You and ([^ ]+(?: [A-ZΑ-Ω]\.?)?)$/, (_, n) => `Εσύ και ${the(n)}`],
     [/^1 friend is in$/, 'Μπήκε 1 φίλος'],
     [/^(\d+) friends are in$/, 'Μπήκαν $1 φίλοι'],
     [/^You’re No\. (\d+)$/, 'Είσαι το Νο $1'],
@@ -780,7 +804,7 @@ Heraklion = Ηράκλειο
     [/^Point their camera here\. (.+) is already chosen\.$/, 'Βάλε την κάμερά τους εδώ. Το $1 είναι ήδη επιλεγμένο.'],
     [/^Go live to see who’s here$/, 'Μπες live για να δεις ποιοι είναι εδώ'],
     [/^I’m in, (.+)$/, (_, n) => `Πάμε με ${him(n)}`],
-    [/^(\d+ week streak|Start your streak), (\d) of 2 spots this week\. How it works$/, (_, a, n) => `${t1(a)}, ${n} από 2 spots αυτή την εβδομάδα. Πώς λειτουργεί`],
+    [/^(\d+ week streak|Start your streak), (\d) of 2 spots this week\. How it works$/, (_, a, n) => `${t1(a)}, ${n}/2 spots αυτή την εβδομάδα. Πώς λειτουργεί`],
     [/^(.+?)(, coach)?, (Helped \d+ (?:people|person)|New here)$/, (_, n, c, h) => `${nm(n)}${c || ''}, ${t1(h)}`],
     [/^(\d)\. (.+)$/, (_, n, t) => `${n}. ${t1(t) || t}`],
     [/^Tap the three dots, then (.+)$/, 'Πάτα τις τρεις τελείες, μετά $1'],
@@ -826,11 +850,12 @@ Heraklion = Ηράκλειο
   const on = t => { const m = /^(\w+)(?: (\d+) (\w+))?$/.exec(t.trim()); if (!m) return day(t); const w = m[1][0].toUpperCase() + m[1].slice(1); return (DA[w] || D[m[1].toLowerCase()] || day(m[1])) + (m[2] ? ` ${m[2]} ${D[m[3]] || m[3]}` : ''); };
   const cap = t => t[0].toUpperCase() + t.slice(1), pm = CLK;
   const P = [
-    [/^(.+) is in$/, /^(Quick spot|Take turns|Help with form|Film my set), (.+)\. Tap to answer\.$/, (t, x) => [`${The(t[1])} λέει πάμε για ${x[1] === 'Take turns' ? 'σετ εναλλάξ' : 'spot'}`, `Είναι ${at(x[2])}. Πάτα για να απαντήσεις.`]],
-    [/^(.+) is on the way$/, /./, t => [`${The(t[1])} έρχεται`, 'Άνοιξε το SpotStreak και σήκωσε το κινητό, για να σε βρει.']],
+    [/^(.+) is in$/, /^(Quick spot|Take turns|Help with form|Film my set), (.+)\. Tap to answer\.$/, (t, x) => [`${The(t[1])} λέει πάμε`, `Είναι ${at(x[2])}. Πάτα για να απαντήσεις.`]],
+    [/^(.+) is on the way$/, /./, t => [`${The(t[1])} έρχεται`, 'Μείνε εκεί που είσαι.']],
     [/^(.+) is in after this set$/, /./, t => [`${The(t[1])} έρχεται σε λίγο`, 'Τελειώνει πρώτα το σετ. Περίπου 2 λεπτά.']],
     [/^(.+) needs 2 min$/, /./, t => [`${The(t[1])} θα αργήσει 2 λεπτά`, 'Έρχεται. Μείνε εκεί που είσαι.']],
-    [/^(.+) can’t find you$/, /./, t => [`${The(t[1])} σε ψάχνει`, 'Άνοιξε το SpotStreak και σήκωσε ψηλά το κινητό.']],
+    [/^Did (.+) come\?$/, /./, t => [`Ήρθε ${the(t[1])};`, 'Πάτα ναι, και μετράει και στους δύο.']],
+    [/^(.+) can’t find you$/, /./, t => [`${The(t[1])} σε ψάχνει`, 'Κούνα το χέρι σου, να σε δει.']],
     [/^Spot cancelled$/, /./, () => ['Το spot ακυρώθηκε', 'Κανένα πρόβλημα, το streak σου δεν επηρεάζεται.']],
     [/^Spot done$/, /^It counts for you and (.+)\.$/, (t, x) => ['Το spot έγινε', `Εσύ και ${the(x[1])}. Δες το streak σου.`]],
     [/^(.+) says thanks$/, /./, t => [`${The(t[1])} σου λέει ευχαριστώ`, 'Για το spot που έκανες.']],
