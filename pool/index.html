@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b4354"><title>Your lifeguard</title>
+<link rel="preload" href="/pool/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:S;src:url(/pool/marcellus.woff2)}@font-face{font-family:M;src:url(/fonts/manrope-latin.woff2);font-weight:200 800}
+*{margin:0;box-sizing:border-box}html,body{height:100%;background:#07222f;overflow:hidden}body{font-family:M,system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent}
+canvas,.w{position:fixed;inset:0;width:100%;height:100%}.w{background:#0b4354 url(/pool/w1.jpg) 50%/cover}.w[data-n="1"]{background-image:url(/pool/w2.jpg)}.w[data-n="2"]{background-image:url(/pool/w3.jpg)}
+.g{position:fixed;inset:0;background:linear-gradient(#07222f99,#07222f33 26%,#07222f00 40%,#07222fe6 80%)}
+main{position:fixed;inset:0;max-width:520px;margin:auto;padding:calc(env(safe-area-inset-top) + 26px) 26px calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column;overflow-y:auto}
+.h{font:400 15px S;letter-spacing:.2em;text-transform:uppercase;text-align:center;min-height:20px}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:22px}li{font-size:13.5px;font-weight:650;opacity:.75;transition:opacity .8s}li.a{opacity:1}
+i{display:block;height:3px;border-radius:3px;background:#ffffff55;margin-bottom:9px;overflow:hidden}i b{display:block;height:100%;width:0;background:#fff;border-radius:3px;transition:width 1.1s}li.f b{width:100%}li.n b{width:45%;animation:n 2.8s ease-in-out infinite alternate}@keyframes n{from{width:14%}to{width:66%}}
+#t{margin-top:auto;padding-top:30px;transition:opacity .45s,transform .45s}#t.o{opacity:0;transform:translateY(8px)}
+h1{font:400 clamp(34px,11.2vw,46px)/1.12 S;letter-spacing:-.01em;text-wrap:balance}p{font-size:18px;line-height:1.4;font-weight:550;margin-top:14px;text-wrap:pretty}
+.f_{margin-top:26px;font-size:16px;font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:48px}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer}.x{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;padding:13px 0 13px 24px}
+.b{display:grid;place-items:center;width:100%;min-height:62px;border-radius:31px;background:#fff;color:#0a2a3a;font-weight:700;font-size:18.5px;text-decoration:none;margin-top:26px}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}@media(prefers-reduced-motion:reduce){li.n b{animation:none}#t{transition:none}}
+</style></head><body><div class="w"></div><canvas aria-hidden="true"></canvas><div class="g"></div>
+<main><div class="h"></div><ol><li><i><b></b></i>Called</li><li><i><b></b></i>On the way</li><li><i><b></b></i>All set</li></ol><div id="t" role="status" class="o"></div></main>
+<script src="/pool/pool.js"></script>
+<script>
+const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), li = [...document.querySelectorAll('li')];
+let id = Q.get('c'), code = Q.get('q'), last = '', seen = null, busy = 0, target = 0;
+const SAFE = '<div class="f_"><span>Emergency? Shout.</span>', CANCEL = SAFE + '<button class="x" id="no">Cancel</button></div>';
+const V = {
+  start: [0, 'Calling your<br>lifeguard…', '', SAFE + '</div>'],
+  called: [0, 'Your lifeguard<br>has been told.', 'You’ll see here when they’re on the way.', CANCEL],
+  slow: [0, 'It’s a busy<br>moment.', 'Please wave to your lifeguard. Your call is still open.', CANCEL],
+  going: [1, 'Your lifeguard<br>is on the way.', 'You can stay right where you are.', CANCEL],
+  done: [2, 'We were<br>happy to help.', 'Did you feel safe at our pool? Your words help the next family choose.', () => seen.review ? `<a class="b" href="${encodeURI(seen.review)}">Share your experience</a>` : '<button class="b" id="rv">Share your experience</button>'],
+  off: [-1, 'Cancelled.', 'Scan again any time you need us.', SAFE + '</div>'],
+  lost: [-1, 'No connection.', 'Please wave to your lifeguard.', SAFE + '<button class="x" id="re">Try again</button></div>'],
+  bad: [-1, 'This code<br>isn’t in use.', 'Please wave to your lifeguard.', SAFE + '</div>'] };
+function show(k) { if (k === last) return; const first = !last; last = k; const [s, h, p, f] = V[k], T = $('#t'), go = () => {
+    T.innerHTML = `<h1>${h}</h1>` + (p ? `<p>${p}</p>` : '') + (typeof f === 'function' ? f() : f); T.classList.remove('o'); };
+  li.forEach((e, i) => { e.className = s < 0 ? '' : i <= s ? 'a f' : i === s + 1 && k !== 'start' ? 'a n' : ''; if (k === 'start') e.className = i ? '' : 'a n'; });
+  target = Math.max(0, s); $('.w').dataset.n = target; if (first) go(); else { T.classList.add('o'); setTimeout(go, 450); } }
+function got(c) { if (!c) return show('bad'); seen = c; $('.h').textContent = c.hotel; show(c.state === 'called' && c.secs > 120 ? 'slow' : c.state); }
+async function call() { if (busy) return; busy = 1; show('start');
+  // The address then holds this one call, so opening the page again never calls anyone twice.
+  try { const c = await rpc('pool_call', { p_code: code }); id = c.id; history.replaceState(null, '', '?c=' + id); got(c); } catch (e) { show(e.said ? 'bad' : 'lost'); } busy = 0; }
+async function look() { if (!id || busy || document.hidden || last === 'done' || last === 'off') return; busy = 1; try { got(await rpc('pool_state', { p_id: id })); } catch (e) { if (!last || e.said) show(e.said ? 'bad' : 'lost'); } busy = 0; }
+document.addEventListener('click', async e => { const b = e.target.id;
+  if (b === 'no') { try { got(await rpc('pool_cancel', { p_id: id })); } catch { show('lost'); } }
+  if (b === 're') { last = ''; id ? look() : call(); }
+  if (b === 'rv') { $('#t p').textContent = 'Here the hotel’s own review page opens.'; } });
+document.addEventListener('visibilitychange', look); addEventListener('online', look); setInterval(look, 2000);
+id ? look() : code ? call() : show('bad');
+// The water moves. If the phone can't draw it, the still picture behind it stays.
+(() => { const c = $('canvas'), g = !matchMedia('(prefers-reduced-motion:reduce)').matches && c.getContext('webgl', { antialias: false, powerPreference: 'low-power' }); if (!g) return c.remove();
+  const sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); return o; }, P = g.createProgram();
+  g.attachShader(P, sh(g.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}'));
+  g.attachShader(P, sh(g.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D x,y;uniform float t,m,r;
+  vec2 k(vec2 p,float s){return vec2(sin(p.y*7.+t*.7+s)+.6*sin(p.x*5.-t*.5+p.y*9.),cos(p.x*6.-t*.6+s)+.6*cos(p.y*8.+t*.45+p.x*7.));}
+  void main(){vec2 p=vec2((v.x-.5)*r+.5,1.-v.y);vec2 q=.04+.92*p;vec2 a=q+k(p,0.)*vec2(.016,.009),b=q+k(p.yx*1.2,2.)*vec2(.016,.009)+vec2(.012,-.01);
+  vec3 c=mix(texture2D(x,a).rgb,texture2D(y,a).rgb,m),d=mix(texture2D(x,b).rgb,texture2D(y,b).rgb,m);gl_FragColor=vec4(mix(c,d,.35+.15*sin(t*.4)),1.);}`));
+  g.linkProgram(P); if (!g.getProgramParameter(P, g.LINK_STATUS)) return c.remove(); g.useProgram(P);
+  g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(P, 0, 'a'); const at = g.getAttribLocation(P, 'a'); g.enableVertexAttribArray(at); g.vertexAttribPointer(at, 2, g.FLOAT, false, 0, 0);
+  const U = s => g.getUniformLocation(P, s), T = []; g.uniform1i(U('x'), 0); g.uniform1i(U('y'), 1); let have = 0;
+  [1, 2, 3].forEach((i, j) => { const m = new Image; m.onload = () => { const t = T[j] = g.createTexture(); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, m); for (const [a, b] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, a, b); have++; }; m.src = `/pool/w${i}.jpg`; });
+  let pos = -1, was = 0; c.style.opacity = 0; c.style.transition = 'opacity .6s'; c.addEventListener('webglcontextlost', () => c.remove());
+  const draw = z => { requestAnimationFrame(draw); if (have < 3 || z - was < 30) return; const dt = Math.min(.1, (z - was) / 1000); was = z; const d = Math.min(2, devicePixelRatio || 1), w = Math.round(innerWidth * d), h = Math.round(innerHeight * d);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; g.viewport(0, 0, w, h); }
+    if (pos < 0) { pos = target; c.style.opacity = 1; } pos += Math.sign(target - pos) * Math.min(Math.abs(target - pos), dt / 1.6); const i = Math.min(1, Math.floor(pos));
+    g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, T[i]); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, T[i + 1]); g.uniform1f(U('m'), pos - i); g.uniform1f(U('t'), z / 1000); g.uniform1f(U('r'), Math.min(1, (w / h) / (720 / 1480))); g.drawArrays(g.TRIANGLES, 0, 3); };
+  requestAnimationFrame(draw); })();
+</script></body></html>
